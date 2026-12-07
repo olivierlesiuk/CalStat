@@ -37,6 +37,8 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
@@ -49,6 +51,18 @@ body {
 
 header {
   border-bottom: 1px solid var(--line);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--muted);
+  padding: 14px 20px;
+  text-align: center;
+}
+footer p {
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 nav {
@@ -117,7 +131,8 @@ nav button[aria-label="Toggle dark mode"]::before {
 
 main {
   display: flex;
-  min-height: calc(100vh - 65px);
+  flex: 1;
+  min-height: 0;
   padding: 48px 20px 72px;
   align-items: center;
   justify-content: center;
