@@ -20,6 +20,25 @@ const REQUIRED_PRODUCT_FIELDS = [
 ];
 const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg"];
 const MISSING_VALUE = "Uh, oh! This information is missing.";
+const REQUIRED_CATEGORIES = [
+  "Coffees",
+  "Teas",
+  "Energy Drinks",
+  "Soft Drinks",
+  "Juices",
+  "Popular Drink Brands",
+  "Dishes",
+  "Fruits",
+  "Vegetables",
+  "Meats",
+  "Pastries",
+  "Oils & Condiments",
+  "Snacks",
+  "Candy",
+  "Fast Food"
+];
+const DRINK_CATEGORIES = REQUIRED_CATEGORIES.slice(0, 6);
+const FOOD_CATEGORIES = REQUIRED_CATEGORIES.slice(6);
 
 function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -175,4 +194,78 @@ export async function getBulletin() {
 
 export function formatMetricValue(value) {
   return isFiniteNumber(value) ? String(value) : MISSING_VALUE;
+}
+
+export function validateCatalogIntegrity(products) {
+  const issues = [];
+
+  if (!isValidProducts(products)) {
+    throw createDataError("Catalog integrity", "products do not match the product contract");
+  }
+
+  const productsById = new Map();
+  products.forEach((product) => {
+    if (productsById.has(product.id)) {
+      issues.push(`Duplicate product id: ${product.id}`);
+    }
+    productsById.set(product.id, product);
+  });
+
+  REQUIRED_CATEGORIES.forEach((category) => {
+    if (!products.some((product) => product.category === category)) {
+      issues.push(`Missing category: ${category}`);
+    }
+  });
+
+  products.forEach((product) => {
+    product.alternatives.forEach((alternativeId) => {
+      if (!productsById.has(alternativeId)) {
+        issues.push(`${product.id} has an unresolved alternative: ${alternativeId}`);
+      }
+    });
+
+    if (!VALID_VESSELS.includes(product.vesselType)) {
+      issues.push(`${product.id} has an invalid vessel type: ${product.vesselType}`);
+    }
+
+    if (product.category === "Teas" && !product.isTea) {
+      issues.push(`${product.id} is in Teas but isTea is false`);
+    }
+    if (product.isTea && product.category !== "Teas") {
+      issues.push(`${product.id} is flagged as tea outside the Teas category`);
+    }
+
+    const teaspoon = product.density.gramsPerTeaspoon;
+    const tablespoon = product.density.gramsPerTablespoon;
+    if (teaspoon < 0.5 || teaspoon > 10 || tablespoon < 1.5 || tablespoon > 30
+      || tablespoon < teaspoon * 2 || tablespoon > teaspoon * 4) {
+      issues.push(`${product.id} has implausible spoon density values`);
+    }
+
+    METRIC_FIELDS.forEach((field) => {
+      const value = product.per100[field];
+      if (!isFiniteNumber(value) || value < 0) {
+        issues.push(`${product.id} has an invalid ${field} value`);
+      }
+    });
+  });
+
+  const healthyProducts = products.filter((product) => product.isHealthyChoice);
+  const hasHealthyDrink = healthyProducts.some((product) => DRINK_CATEGORIES.includes(product.category));
+  const hasHealthyFood = healthyProducts.some((product) => FOOD_CATEGORIES.includes(product.category));
+  if (healthyProducts.length < 10 || !hasHealthyDrink || !hasHealthyFood) {
+    issues.push("At least 10 healthy choices must cover both drink and food categories");
+  }
+
+  if (issues.length > 0) {
+    const error = createDataError("Catalog integrity", issues.join("; "));
+    error.issues = issues;
+    throw error;
+  }
+
+  return {
+    productCount: products.length,
+    categoryCount: new Set(products.map((product) => product.category)).size,
+    healthyChoiceCount: healthyProducts.length
+  };
 }
