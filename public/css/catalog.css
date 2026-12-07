@@ -38,6 +38,10 @@
   gap: 8px;
 }
 
+.metric-switcher {
+  justify-content: center;
+}
+
 .metric-switcher button,
 .category-filters button,
 .catalog-search button,
