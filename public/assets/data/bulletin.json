@@ -1,0 +1,18 @@
+{
+  "general": {
+    "title": "Making nutrition information easier to picture",
+    "body": "Nutrition numbers describe amounts, but they can be hard to imagine on their own. Comparing a serving with familiar portions, such as a mug or a bowl, can make the numbers more concrete. These visuals are educational estimates, not a measure of a person's health or a substitute for individualized advice."
+  },
+  "calories": {
+    "title": "Calories and energy",
+    "body": "Calories are a measure of energy in food and drink. The body uses energy for basic functions and activity, and energy needs differ from person to person. Over time, taking in more energy than the body uses can contribute to weight gain, while taking in less can contribute to weight loss; body weight and long-term health are also affected by many other factors."
+  },
+  "sugar": {
+    "title": "Understanding sugar",
+    "body": "Sugar occurs naturally in foods such as fruit and milk, and it is also added to many drinks and packaged foods. Frequently consuming a lot of added sugar can make a balanced eating pattern harder to maintain and is associated with concerns such as tooth decay and excess energy intake. This does not mean natural sugars or an occasional sweet treat need to be avoided; the overall pattern matters."
+  },
+  "caffeine": {
+    "title": "Caffeine and alertness",
+    "body": "In moderate amounts, caffeine can temporarily increase alertness and support attention or exercise performance for some people. Too much may cause jitters, anxiety, a faster heartbeat, or disrupted sleep, and sensitivity varies. Around 400 mg per day is commonly used as an upper reference for most healthy adults, not a target; lower limits may apply during pregnancy or for some health conditions, so follow advice from a qualified health professional."
+  }
+}
