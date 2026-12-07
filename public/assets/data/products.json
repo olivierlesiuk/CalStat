@@ -133,5 +133,410 @@
       "caffeine_mg": 0
     },
     "alternatives": []
+  },
+  {
+    "id": "espresso-30",
+    "name": "Espresso",
+    "brand": "CalStat Mock",
+    "category": "Coffees",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(67, 39, 27, 0.96)",
+    "description": "A short shot of unsweetened espresso.",
+    "defaultServing": {
+      "amount": 30,
+      "unit": "ml",
+      "label": "1 espresso shot (30 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 9,
+      "sugar_g": 0.2,
+      "caffeine_mg": 212
+    },
+    "alternatives": ["unsweetened-green-tea-250"]
+  },
+  {
+    "id": "caramel-macchiato-250",
+    "name": "Caramel Macchiato",
+    "brand": "CalStat Mock",
+    "category": "Coffees",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(142, 99, 60, 0.92)",
+    "description": "Espresso with steamed milk and caramel syrup.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 64,
+      "sugar_g": 8.3,
+      "caffeine_mg": 28
+    },
+    "alternatives": ["black-filter-coffee-250", "unsweetened-green-tea-250"]
+  },
+  {
+    "id": "canned-iced-latte-250",
+    "name": "Canned Iced Latte",
+    "brand": "CalStat Mock",
+    "category": "Coffees",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(174, 133, 91, 0.9)",
+    "description": "Chilled coffee with milk and a modest amount of sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 can (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 44,
+      "sugar_g": 5,
+      "caffeine_mg": 25
+    },
+    "alternatives": ["black-filter-coffee-250", "unsweetened-green-tea-250"]
+  },
+  {
+    "id": "earl-grey-tea-250",
+    "name": "Earl Grey Tea",
+    "brand": "CalStat Mock",
+    "category": "Teas",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": true,
+    "isHealthyChoice": true,
+    "vesselType": "mug",
+    "paletteColor": "rgba(111, 130, 80, 0.86)",
+    "description": "Brewed black tea with bergamot, served without sweetener.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 20
+    },
+    "alternatives": []
+  },
+  {
+    "id": "matcha-latte-250",
+    "name": "Matcha Latte",
+    "brand": "CalStat Mock",
+    "category": "Teas",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": true,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(107, 139, 77, 0.9)",
+    "description": "Matcha blended with steamed milk and a light sweetener.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 48,
+      "sugar_g": 5,
+      "caffeine_mg": 20
+    },
+    "alternatives": ["unsweetened-green-tea-250"]
+  },
+  {
+    "id": "sweetened-peach-tea-500",
+    "name": "Sweetened Bottled Peach Tea",
+    "brand": "CalStat Mock",
+    "category": "Teas",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": true,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(190, 130, 76, 0.9)",
+    "description": "Bottled black tea flavored with peach and added sugar.",
+    "defaultServing": {
+      "amount": 500,
+      "unit": "ml",
+      "label": "1 bottle (500 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 31,
+      "sugar_g": 7.3,
+      "caffeine_mg": 6
+    },
+    "alternatives": ["unsweetened-green-tea-250"]
+  },
+  {
+    "id": "red-bull-energy-drink-250",
+    "name": "Red Bull Energy Drink",
+    "brand": "Red Bull",
+    "category": "Energy Drinks",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(171, 183, 199, 0.9)",
+    "description": "Sweetened carbonated energy drink with caffeine.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 can (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 46,
+      "sugar_g": 11,
+      "caffeine_mg": 32
+    },
+    "alternatives": ["perrier-lemon-water-330", "unsweetened-green-tea-250"]
+  },
+  {
+    "id": "monster-energy-original-500",
+    "name": "Monster Energy Original",
+    "brand": "Monster Energy",
+    "category": "Energy Drinks",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(105, 139, 76, 0.92)",
+    "description": "Sweetened carbonated energy drink with caffeine.",
+    "defaultServing": {
+      "amount": 500,
+      "unit": "ml",
+      "label": "1 can (500 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 46,
+      "sugar_g": 11,
+      "caffeine_mg": 32
+    },
+    "alternatives": ["perrier-lemon-water-330", "unsweetened-green-tea-250"]
+  },
+  {
+    "id": "sprite-330",
+    "name": "Sprite",
+    "brand": "Sprite",
+    "category": "Soft Drinks",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(134, 181, 111, 0.86)",
+    "description": "Lemon-lime soda with sugar and no caffeine.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 39,
+      "sugar_g": 9.7,
+      "caffeine_mg": 0
+    },
+    "alternatives": ["perrier-lemon-water-330"]
+  },
+  {
+    "id": "orange-juice-100-percent-250",
+    "name": "Orange Juice 100%",
+    "brand": "CalStat Mock",
+    "category": "Juices",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "glass",
+    "paletteColor": "rgba(224, 142, 54, 0.9)",
+    "description": "Juice squeezed from oranges with no added sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 45,
+      "sugar_g": 8.4,
+      "caffeine_mg": 0
+    },
+    "alternatives": []
+  },
+  {
+    "id": "apple-juice-100-percent-250",
+    "name": "Apple Juice 100%",
+    "brand": "CalStat Mock",
+    "category": "Juices",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(203, 169, 80, 0.9)",
+    "description": "Clear apple juice with no added sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 46,
+      "sugar_g": 9.6,
+      "caffeine_mg": 0
+    },
+    "alternatives": ["apple-with-skin-180"]
+  },
+  {
+    "id": "sweetened-lemonade-250",
+    "name": "Sweetened Lemonade",
+    "brand": "CalStat Mock",
+    "category": "Juices",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(218, 196, 86, 0.9)",
+    "description": "Lemon juice and water sweetened with sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 40,
+      "sugar_g": 9.4,
+      "caffeine_mg": 0
+    },
+    "alternatives": ["perrier-lemon-water-330"]
+  },
+  {
+    "id": "perrier-lemon-water-330",
+    "name": "Lemon Flavored Sparkling Mineral Water",
+    "brand": "Perrier",
+    "category": "Popular Drink Brands",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "glass",
+    "paletteColor": "rgba(143, 185, 162, 0.8)",
+    "description": "Carbonated mineral water with lemon flavor and no added sugar.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0,
+      "sugar_g": 0,
+      "caffeine_mg": 0
+    },
+    "alternatives": []
+  },
+  {
+    "id": "coca-cola-zero-sugar-330",
+    "name": "Coca-Cola Zero Sugar",
+    "brand": "Coca-Cola",
+    "category": "Popular Drink Brands",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(92, 83, 80, 0.9)",
+    "description": "Cola soft drink sweetened without sugar and containing caffeine.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0.3,
+      "sugar_g": 0,
+      "caffeine_mg": 9.6
+    },
+    "alternatives": ["perrier-lemon-water-330"]
+  },
+  {
+    "id": "gatorade-thirst-quencher-591",
+    "name": "Gatorade Thirst Quencher",
+    "brand": "Gatorade",
+    "category": "Popular Drink Brands",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(68, 122, 178, 0.9)",
+    "description": "A sweetened sports drink with electrolytes and no caffeine.",
+    "defaultServing": {
+      "amount": 591,
+      "unit": "ml",
+      "label": "1 bottle (591 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 24,
+      "sugar_g": 5.9,
+      "caffeine_mg": 0
+    },
+    "alternatives": []
   }
 ]
