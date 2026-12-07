@@ -1,0 +1,137 @@
+[
+  {
+    "id": "black-filter-coffee-250",
+    "name": "Black Filter Coffee",
+    "brand": "CalStat Mock",
+    "category": "Coffees",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(74, 46, 31, 0.94)",
+    "description": "Plain brewed black coffee with no added milk or sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 40
+    },
+    "alternatives": ["unsweetened-green-tea-250"]
+  },
+  {
+    "id": "unsweetened-green-tea-250",
+    "name": "Unsweetened Green Tea",
+    "brand": "CalStat Mock",
+    "category": "Teas",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": true,
+    "isHealthyChoice": true,
+    "vesselType": "mug",
+    "paletteColor": "rgba(111, 143, 77, 0.88)",
+    "description": "Brewed green tea served without added sweetener.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 12
+    },
+    "alternatives": []
+  },
+  {
+    "id": "coca-cola-classic-330",
+    "name": "Coca-Cola Classic",
+    "brand": "Coca-Cola",
+    "category": "Soft Drinks",
+    "modes": ["calories", "sugar", "caffeine"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(58, 28, 18, 0.92)",
+    "description": "Classic carbonated cola beverage sweetened with sugar.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 42,
+      "sugar_g": 10.6,
+      "caffeine_mg": 9.7
+    },
+    "alternatives": ["unsweetened-green-tea-250"]
+  },
+  {
+    "id": "apple-with-skin-180",
+    "name": "Apple with Skin",
+    "brand": "CalStat Mock",
+    "category": "Fruits",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(176, 75, 58, 0.9)",
+    "description": "A medium fresh apple served with its skin.",
+    "defaultServing": {
+      "amount": 180,
+      "unit": "g",
+      "label": "1 medium apple (180 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.3,
+      "gramsPerTablespoon": 10
+    },
+    "per100": {
+      "kcal": 52,
+      "sugar_g": 10.4,
+      "caffeine_mg": 0
+    },
+    "alternatives": []
+  },
+  {
+    "id": "chicken-noodle-soup-300",
+    "name": "Chicken Noodle Soup",
+    "brand": "CalStat Mock",
+    "category": "Dishes",
+    "modes": ["calories", "sugar"],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(194, 151, 77, 0.9)",
+    "description": "A simple chicken and noodle soup served warm.",
+    "defaultServing": {
+      "amount": 300,
+      "unit": "ml",
+      "label": "1 bowl (300 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 45,
+      "sugar_g": 0.8,
+      "caffeine_mg": 0
+    },
+    "alternatives": []
+  }
+]
