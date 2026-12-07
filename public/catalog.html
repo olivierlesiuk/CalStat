@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalog | CalStat</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/catalog.css">
+  </head>
+  <body>
+    <header>
+      <div data-site-nav></div>
+    </header>
+
+    <main class="catalog-page">
+      <h1>Food and Drink Catalog</h1>
+
+      <section class="catalog-controls" aria-label="Catalog controls">
+        <div class="metric-switcher" role="group" aria-label="Nutrition metric">
+          <button type="button" class="is-active" aria-pressed="true" data-mode="calories">Calories</button>
+          <button type="button" aria-pressed="false" data-mode="sugar">Sugar</button>
+          <button type="button" aria-pressed="false" data-mode="caffeine">Caffeine</button>
+        </div>
+
+        <form class="catalog-search" role="search">
+          <label class="visually-hidden" for="product-search">Search food or drink</label>
+          <input id="product-search" name="q" type="search" placeholder="Search food or drink..." autocomplete="off">
+          <button type="submit">Search</button>
+          <button type="button" id="browse-all">Browse All</button>
+        </form>
+
+        <div class="category-filters" id="category-filters" aria-label="Filter by category">
+          <button type="button" class="is-active" aria-pressed="true" data-category="all">All</button>
+        </div>
+      </section>
+
+      <section class="catalog-workspace" aria-label="Selected product">
+        <div class="product-results" aria-live="polite">
+          <ul id="product-list" class="product-list">
+            <li class="product-list-placeholder">Select a product to see its nutrition details.</li>
+          </ul>
+        </div>
+
+        <div class="product-detail">
+          <div class="visualizer-stage" id="visualizer-stage" aria-label="Product visualizer">
+            <p>Product visualizer</p>
+            <div class="vessel-placeholder" aria-hidden="true">Mug / Glass / Plate / Bowl</div>
+          </div>
+
+          <section class="serving-panel" aria-labelledby="serving-heading">
+            <h2 id="serving-heading">Serving size</h2>
+            <div class="serving-inputs">
+              <label for="serving-amount">Amount</label>
+              <input id="serving-amount" type="number" min="0" max="1000" step="0.1" value="330" inputmode="decimal">
+              <label class="visually-hidden" for="serving-unit">Serving unit</label>
+              <select id="serving-unit">
+                <option value="ml">ml</option>
+                <option value="g">g</option>
+                <option value="fl-oz">fl. oz.</option>
+                <option value="cups">cups</option>
+                <option value="oz">oz</option>
+                <option value="teaspoon">teaspoon</option>
+                <option value="tablespoon">tablespoon</option>
+              </select>
+            </div>
+            <label class="visually-hidden" for="serving-slider">Adjust serving amount</label>
+            <input id="serving-slider" type="range" min="0" max="1000" step="1" value="330">
+          </section>
+
+          <section class="impact-panel" aria-labelledby="impact-heading">
+            <h2 id="impact-heading">Impact</h2>
+            <p id="impact-value">Choose a product to see its nutrition impact.</p>
+          </section>
+
+          <section class="swap-panel" aria-labelledby="swap-heading">
+            <h2 id="swap-heading">Healthier swaps</h2>
+            <div id="healthier-swaps" class="swap-list">
+              <p>Choose a product to see alternatives.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>CalStat - A health awareness project made by Olivier Lesiuk.</p>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+  </body>
+</html>
