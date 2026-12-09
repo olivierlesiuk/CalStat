@@ -28,7 +28,6 @@
     transform: scaleY(var(--fill-level, 0.5));
     transition: transform 250ms ease;
     background-color: var(--liquid-color, #4f99c1);
-    overflow: hidden;
 }
 
 @keyframes dish-enter {
@@ -37,5 +36,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
+    .pour-stream {
+        opacity: 0;
+        animation: none;
+        transform: none;
+    }
+    .liquid-fill {
+        transition: none;
+    }
+    /*.dish-visualizer - TODO*/
 }
