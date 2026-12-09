@@ -14,14 +14,22 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         "vessel-container",
         `vessel-${product.vesselType}`
     );
+    let liquidContainer = vesselContainer;
 
     switch (product.vesselType) {
         case "glass":
             vesselContainer.classList.add("shape-glass");
             break;
-        case "mug":
+        case "mug": {
             vesselContainer.classList.add("shape-mug");
+            const handle = document.createElement("div");
+            handle.classList.add("mug-handle");
+            const mugBody = document.createElement("div");
+            mugBody.classList.add("mug-body");
+            vesselContainer.append(handle, mugBody);
+            liquidContainer = mugBody;
             break;
+        }
         case "plate":
             vesselContainer.classList.add("shape-plate");
             addFoodShape(vesselContainer, product);
@@ -48,7 +56,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         const rawLevel = (baseAmount / 1000);
         const fillLevel = Math.min(Math.max(rawLevel, 0), 1);
         liquid.style.setProperty("--fill-level", String(fillLevel));
-        vesselContainer.append(liquid);
+        liquidContainer.append(liquid);
     }
 
     if (replay && (product.vesselType === "mug" || product.vesselType === "glass")) {

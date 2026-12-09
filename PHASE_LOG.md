@@ -13,6 +13,9 @@
 - Follow-up visual fixes: Added a 700 ms `liquid-rise` entrance animation for newly selected drinks; serving edits retain the existing fill transition. The pour stream is aligned above the vessel and its stage clips any stray pixels. Reduced-motion styling disables the rise animation explicitly.
 - Follow-up checks: Browser-seeked a 330 ml drink's rise animation and measured scale values of `0` at start, `0.226` halfway, and `0.33` at the end. Confirmed stream bounds remain inside the stage at 1280px and 375px, no horizontal overflow at 375px, and reduced-motion computes the fill animation to `none`.
 - Follow-up commit message: `M07: animate liquid rise and contain pour stream`.
+- Mug geometry fix: Separated the handle from a clipped mug body and placed the liquid inside that body, so the handle sits outside the cup and the fill spans its full interior.
+- Mug check: Browser-measured the liquid edges against the body's computed border edges; they match within 0.02px. The handle extends 28px beyond the body and overlaps it to stay connected.
+- Mug fix commit message: `M07: align mug handle and liquid interior`.
 - Deployment: Still intentionally deferred until the full project is ready for GitHub-to-Vercel deployment. This static site does not require Node.js as an application runtime.
 
 ## M06 — Catalog, Search & Serving Math — Completed — 2026-12-09

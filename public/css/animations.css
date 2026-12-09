@@ -56,21 +56,35 @@
 
 .shape-mug {
     width: 140px;
-    height: 130px;
-    border: 3px solid var(--ink);
-    border-radius: 12px 12px 22px 22px;
+    height: 150px;
+    background: transparent;
 }
 
-.shape-mug::after {
+.mug-body {
     position: absolute;
-    top: 38px;
-    right: 0;
-    width: 28px;
+    z-index: 1;
+    top: 10px;
+    left: 0;
+    width: 112px;
+    height: 130px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 3px solid var(--ink);
+    border-radius: 12px 12px 22px 22px;
+    background: var(--surface);
+}
+
+.mug-handle {
+    position: absolute;
+    z-index: 0;
+    top: 48px;
+    left: 108px;
+    width: 32px;
     height: 42px;
+    box-sizing: border-box;
     border: 5px solid var(--ink);
     border-left: 0;
     border-radius: 0 22px 22px 0;
-    content: "";
 }
 
 .shape-glass {
@@ -98,9 +112,9 @@
     z-index: 1;
 }
 
-.shape-mug .liquid-fill {
-    width: calc(100% - 28px);
-    left: 0;
+.mug-body .liquid-fill {
+    right: 0;
+    width: auto;
 }
 
 .dish-visualizer {
