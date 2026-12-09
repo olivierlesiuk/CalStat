@@ -42,11 +42,29 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         const liquid = document.createElement("div");
         liquid.classList.add("liquid-fill");
         liquid.style.setProperty("--liquid-color", product.paletteColor);
+
+        // Convert the serving amount into a 0-to-1 fill level for the CSS scaleY rule.
+        const rawLevel = (baseAmount / 1000);
+        const fillLevel = Math.min(Math.max(rawLevel, 0), 1);
+        liquid.style.setProperty("--fill-level", String(fillLevel));
         vesselContainer.append(liquid);
+    }
+
+    if (product.vesselType === "mug" || product.vesselType === "glass") {
+        const stream = document.createElement("div");
+        stream.classList.add("pour-stream");
+        stream.style.setProperty("--liquid-color", product.paletteColor);
+        // The stream is a stage child, before the clipped vessel, so it can start above the rim.
+        stage.append(stream);
     }
 
     stage.append(vesselContainer);
 }
+
+// TODO M07: In catalog.js, import renderVisualizer and call it from selectProduct
+// with replay=true. The selected product should rebuild the vessel and start the pour.
+// TODO M07: For serving-slider changes, update the existing fill level with replay=false.
+// Do not clear and rebuild the stage for slider changes, or the pour will restart each time.
 
 function addFoodShape(container, product) {
     const food = document.createElement("div");
