@@ -152,6 +152,7 @@
 
 .visualizer-stage {
   min-height: 210px;
+  position: relative;
   display: grid;
   place-content: center;
   gap: 8px;

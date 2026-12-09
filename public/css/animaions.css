@@ -1,0 +1,41 @@
+.pour-stream {
+    position: absolute;
+    transform-origin: top;
+	top: 0;
+    left: 50%;
+	width: 4px;
+    height: 120px;
+	transform:translateX(-50%);
+	opacity: 0;
+	background-color: var(--liquid-color, #6db6de);
+    animation: pour-stream 700ms ease-out forwards;
+}
+
+@keyframes pour-stream {
+    from {opacity: 0; transform:translate(-50%, -12px) scaleY(0.2);}
+    20% {opacity: 1; transform: translate(-50%, 0) scaleY(1);}
+    75% {opacity: 1; transform: translate(-50%, 0) scaleY(1);}
+    to {opacity: 0; transform: translate(-50%, 0) scaleY(1);}
+}
+
+.liquid-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    transform-origin: bottom;
+    transform: scaleY(var(--fill-level, 0.5));
+    transition: transform 250ms ease;
+    background-color: var(--liquid-color, #4f99c1);
+    overflow: hidden;
+}
+
+@keyframes dish-enter {
+    from {opacity: 0; transform: translateY(12px) scale(0.9);}
+    to {opacity: 1; transform: translateY(0) scale(1);}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+}
