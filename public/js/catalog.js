@@ -1,3 +1,4 @@
+import { renderVisualizer } from "./visualizer.js";
 import { getProducts } from "./data.js";
 const VALID_MODES = ["calories", "sugar", "caffeine"];
 const UNIT_FACTORS = { ml: 1, "fl-oz": 29.5735, cups: 240, g: 1, oz: 28.3495 };
@@ -208,6 +209,17 @@ function updateServingControls(amount = servingAmount()) {
   input.value = slider.value = String(clampAmount(amount));
   document.querySelector("#serving-unit").value = servingUnit;
   updateImpact();
+
+  if (activeProduct) {
+    const baseAmount = servingAmount() * servingFactor(servingUnit);
+    const fillLevel = Math.min(Math.max(baseAmount / 1000, 0), 1);
+
+    const liquid = document.querySelector("#visualizer-stage .liquid-fill");
+
+    if (liquid) {
+        liquid.style.setProperty("--fill-level", String(fillLevel));
+    }
+}
 }
 function renderSwaps(product) {
   const swaps = document.querySelector("#healthier-swaps");
@@ -252,11 +264,11 @@ function selectProduct(product) {
     return option;
   }));
   servingUnit = product.defaultServing.unit;
-  document.querySelector("#visualizer-stage > p").textContent = product.name;
-  document.querySelector(".vessel-placeholder").textContent = product.vesselType;
   document.querySelector("#serving-heading").textContent = `Serving size: ${product.defaultServing.label}`;
   updateMetricAvailability(product);
   updateServingControls(product.defaultServing.amount);
+  const baseAmount = servingAmount() * servingFactor(servingUnit);
+  renderVisualizer(product, baseAmount, { replay: true });
   renderSwaps(product);
 }
 function changeServingUnit(nextUnit) {

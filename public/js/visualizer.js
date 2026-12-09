@@ -38,7 +38,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         }
     }
 
-    if (product.vesselType === "mug" || product.vesselType === "glass") {
+    if (replay && (product.vesselType === "mug" || product.vesselType === "glass")) {
         const liquid = document.createElement("div");
         liquid.classList.add("liquid-fill");
         liquid.style.setProperty("--liquid-color", product.paletteColor);
@@ -60,11 +60,6 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
 
     stage.append(vesselContainer);
 }
-
-// TODO M07: In catalog.js, import renderVisualizer and call it from selectProduct
-// with replay=true. The selected product should rebuild the vessel and start the pour.
-// TODO M07: For serving-slider changes, update the existing fill level with replay=false.
-// Do not clear and rebuild the stage for slider changes, or the pour will restart each time.
 
 function addFoodShape(container, product) {
     const food = document.createElement("div");
