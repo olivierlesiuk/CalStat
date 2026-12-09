@@ -1,21 +1,26 @@
 .pour-stream {
     position: absolute;
     transform-origin: top;
-	top: 0;
+    top: calc(50% - 95px);
     left: 50%;
-	width: 4px;
-    height: 120px;
-	transform:translateX(-50%);
+    width: 4px;
+    height: 100px;
+    transform: translateX(-50%);
 	opacity: 0;
 	background-color: var(--liquid-color, #6db6de);
     animation: pour-stream 700ms ease-out forwards;
 }
 
 @keyframes pour-stream {
-    from {opacity: 0; transform:translate(-50%, -12px) scaleY(0.2);}
+    from {opacity: 0; transform:translate(-50%, 0) scaleY(0.2);}
     20% {opacity: 1; transform: translate(-50%, 0) scaleY(1);}
     75% {opacity: 1; transform: translate(-50%, 0) scaleY(1);}
     to {opacity: 0; transform: translate(-50%, 0) scaleY(1);}
+}
+
+@keyframes liquid-rise {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(var(--fill-level, 0.5)); }
 }
 
 .liquid-fill {
@@ -28,6 +33,10 @@
     transform: scaleY(var(--fill-level, 0.5));
     transition: transform 250ms ease;
     background-color: var(--liquid-color, #4f99c1);
+}
+
+.liquid-fill.liquid-rise {
+    animation: liquid-rise 700ms ease-out both;
 }
 
 @keyframes dish-enter {
@@ -119,6 +128,9 @@
     }
     .liquid-fill {
         transition: none;
+    }
+    .liquid-fill.liquid-rise {
+        animation: none;
     }
     .dish-visualizer {
         animation: none;

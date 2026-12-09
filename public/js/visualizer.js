@@ -41,6 +41,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
     if (product.vesselType === "mug" || product.vesselType === "glass") {
         const liquid = document.createElement("div");
         liquid.classList.add("liquid-fill");
+        if (replay) liquid.classList.add("liquid-rise");
         liquid.style.setProperty("--liquid-color", product.paletteColor);
 
         // Convert the serving amount into a 0-to-1 fill level for the CSS scaleY rule.

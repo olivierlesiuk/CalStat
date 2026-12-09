@@ -10,6 +10,9 @@
 - Step 5 TODO (you): Explain the milestone in 3–5 sentences, then make one small visualizer change without AI and verify it. Log your explanation, change-task result, and hint levels used here before marking M07 complete.
 - Beginner briefing: Step 1 separates the visible liquid from its entrance effect. Step 2 connects serving math to food-shape size. Step 3 distinguishes tea's label from the educational note. Step 4 checks the interface at phone/desktop sizes and with motion disabled. Step 5 is your own explanation and short practice change.
 - Commit message for this step: `M07: separate liquid rendering from pour replay`.
+- Follow-up visual fixes: Added a 700 ms `liquid-rise` entrance animation for newly selected drinks; serving edits retain the existing fill transition. The pour stream is aligned above the vessel and its stage clips any stray pixels. Reduced-motion styling disables the rise animation explicitly.
+- Follow-up checks: Browser-seeked a 330 ml drink's rise animation and measured scale values of `0` at start, `0.226` halfway, and `0.33` at the end. Confirmed stream bounds remain inside the stage at 1280px and 375px, no horizontal overflow at 375px, and reduced-motion computes the fill animation to `none`.
+- Follow-up commit message: `M07: animate liquid rise and contain pour stream`.
 - Deployment: Still intentionally deferred until the full project is ready for GitHub-to-Vercel deployment. This static site does not require Node.js as an application runtime.
 
 ## M06 — Catalog, Search & Serving Math — Completed — 2026-12-09
