@@ -95,6 +95,7 @@
 }
 
 .dish-visualizer {
+    /* TODO (M07 step 2): Use a serving-scale custom property so larger servings look larger. */
     z-index: 1;
     display: grid;
     width: 78%;

@@ -198,6 +198,7 @@ function updateImpact() {
         : total <= 250 ? "May noticeably increase energy and reaction speed."
           : total <= 400 ? "Approaching the common adult daily reference limit."
             : "Exceeds the common adult daily reference; jitters or sleep disruption may occur.";
+    // TODO (M07 step 3): Add a short tea-specific Theine note here, using plain text.
     const label = activeProduct.isTea ? "Theine" : "Caffeine";
     impact.textContent = `${label}: ${total.toFixed(1)} mg (${(total / 4).toFixed(1)}% of a 400 mg daily reference). ${note}`;
   }

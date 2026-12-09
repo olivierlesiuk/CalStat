@@ -1,14 +1,16 @@
 # Phase Log
 
 ## M07 — Visualizers, Animations & Edges — In progress — 2026-12-09
-- Built and committed: CSS animation rules and reduced-motion handling; CSS vessel silhouettes for mug, glass, plate, and bowl; a `renderVisualizer()` function that builds the vessel and food/liquid elements.
-- Recent commits: `9492633` animation scaffold; `6eab43e` reduced-motion preferences; `6d8be29` vessel and dish shapes; `b8a241a` visualizer integration TODO notes.
-- Current local edits (not committed): `catalog.js` imports `renderVisualizer()`, calls it when a product is selected, and updates the current liquid fill when serving controls change. `visualizer.js` creates the pour stream and calculates the fill level.
-- Checks so far: Browser test directly rendered all four vessel types at their expected sizes and confirmed an unsupported vessel type shows a fallback. Editor diagnostics passed for the current JavaScript and CSS. The latest catalog-to-visualizer integration edits have not yet been tested in-browser.
-- Known issue to fix next: `visualizer.js` currently creates `.liquid-fill` only when `replay` is true. It must create the liquid element whenever rendering a mug/glass; `replay` should control whether the pour animation restarts, not whether the liquid exists. Otherwise slider-driven `replay=false` updates cannot find the liquid.
-- Next steps: fix the liquid/replay separation; verify the `catalog.js` calls and ordering; add visual fill styling for different servings; implement the Theine information note; test all four vessel types at 375px and 1280px, including reduced-motion behavior.
+- Built and committed: CSS animation rules and reduced-motion handling; CSS vessel silhouettes for mug, glass, plate, and bowl; the `renderVisualizer()` integration with catalog selection and serving updates.
+- Completed this step: `.liquid-fill` is now created for every mug/glass render; `replay` controls whether the pour stream is added. Added in-file TODO hints for dish scaling and the tea-specific Theine note.
+- This step's check: Passed in-browser. With `replay: false`, a mug had `.liquid-fill` at `0.25` and no `.pour-stream`; with replay enabled, fill was `0.75` and the stream appeared. A serving-input event changed fill to `0.7` without adding another stream.
+- Step 2 TODO (you; `visualizer.js` + `animations.css`): Pass the amount into the plate/bowl visual and use a CSS custom property to scale it, respecting the 1000 g/ml cap; compare a small and large serving at 375px and 1280px.
+- Step 3 TODO (you): Add a short tea-specific Theine information note alongside the existing caffeine impact text; keep the display text-safe.
+- Step 4 TODO (you): Check mug, glass, plate, and bowl rendering, unsupported-vessel fallback, serving changes, and `prefers-reduced-motion` at 375px and 1280px.
+- Step 5 TODO (you): Explain the milestone in 3–5 sentences, then make one small visualizer change without AI and verify it. Log your explanation, change-task result, and hint levels used here before marking M07 complete.
+- Beginner briefing: Step 1 separates the visible liquid from its entrance effect. Step 2 connects serving math to food-shape size. Step 3 distinguishes tea's label from the educational note. Step 4 checks the interface at phone/desktop sizes and with motion disabled. Step 5 is your own explanation and short practice change.
+- Commit message for this step: `M07: separate liquid rendering from pour replay`.
 - Deployment: Still intentionally deferred until the full project is ready for GitHub-to-Vercel deployment. This static site does not require Node.js as an application runtime.
-- Note: `PHASE_LOG.md` is excluded by `.gitignore` (`*.md`), so this checkpoint is local and is not included in Git commits.
 
 ## M06 — Catalog, Search & Serving Math — Completed — 2026-12-09
 - Built: Responsive catalog page; dynamic filters for all 15 categories; typo-tolerant normalized search; safe text-only result rendering; metric query selection; serving-unit conversion and 1000 g/ml cap; sugar, calorie, and caffeine equivalents; caffeine-tab handling; healthier-choice badges and swaps.

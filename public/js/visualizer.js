@@ -38,7 +38,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         }
     }
 
-    if (replay && (product.vesselType === "mug" || product.vesselType === "glass")) {
+    if (product.vesselType === "mug" || product.vesselType === "glass") {
         const liquid = document.createElement("div");
         liquid.classList.add("liquid-fill");
         liquid.style.setProperty("--liquid-color", product.paletteColor);
@@ -50,7 +50,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
         vesselContainer.append(liquid);
     }
 
-    if (product.vesselType === "mug" || product.vesselType === "glass") {
+    if (replay && (product.vesselType === "mug" || product.vesselType === "glass")) {
         const stream = document.createElement("div");
         stream.classList.add("pour-stream");
         stream.style.setProperty("--liquid-color", product.paletteColor);
@@ -62,6 +62,7 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
 }
 
 function addFoodShape(container, product) {
+    // TODO (M07 step 2): Use the serving amount to scale this dish shape, within the visual cap.
     const food = document.createElement("div");
     food.classList.add("dish-visualizer");
     food.textContent = product.name;
