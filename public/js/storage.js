@@ -1,6 +1,22 @@
+import { calculateTdeeEstimates, selectTdeeEstimate } from "./tdee-math.js";
+
 const THEME_KEY = "calstat_theme";
 const TEXT_SCALE_KEY = "calstat_text_scale";
 const TDEE_PROFILE_KEY = "calstat_tdee_profile";
+const REQUIRED_TDEE_FIELDS = [
+  "age",
+  "weightKg",
+  "heightCm",
+  "sex",
+  "activity",
+  "bodyFat",
+  "equation",
+  "goalAdjustment",
+  "macroSplit",
+  "tdee"
+];
+const OPTIONAL_TDEE_FIELDS = ["advancedEnabled"];
+const VALID_ACTIVITIES = [1.2, 1.375, 1.55, 1.725, 1.9];
 
 export function getTheme() {
   try {
@@ -48,10 +64,17 @@ function isFiniteInRange(value, minimum, maximum) {
 }
 
 export function validateTdeeProfile(profile) {
-  if (!profile || typeof profile !== "object") {
+  if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
+    return null;
+  }
+  const profileKeys = Object.keys(profile);
+  if (REQUIRED_TDEE_FIELDS.some((field) => !Object.hasOwn(profile, field))
+    || profileKeys.some((field) =>
+      !REQUIRED_TDEE_FIELDS.includes(field) && !OPTIONAL_TDEE_FIELDS.includes(field))) {
     return null;
   }
   if (!isFiniteInRange(profile.age, 18, 120)
+    || !Number.isInteger(profile.age)
     || !isFiniteInRange(profile.weightKg, 25, 300)
     || !isFiniteInRange(profile.heightCm, 120, 230)) {
     return null;
@@ -62,10 +85,12 @@ export function validateTdeeProfile(profile) {
   if (!["mifflin", "harris", "katch", "average"].includes(profile.equation)) {
     return null;
   }
-  if (!isFiniteInRange(profile.activity, 1.2, 1.9)) {
+  if (!VALID_ACTIVITIES.includes(profile.activity)) {
     return null;
   }
-  if (!isFiniteInRange(profile.goalAdjustment, -750, 750)) {
+  if (!isFiniteInRange(profile.goalAdjustment, -750, 750)
+    || !Number.isInteger(profile.goalAdjustment)
+    || profile.goalAdjustment % 50 !== 0) {
     return null;
   }
 
@@ -87,7 +112,24 @@ export function validateTdeeProfile(profile) {
   if (profile.advancedEnabled !== undefined && typeof profile.advancedEnabled !== "boolean") {
     return null;
   }
-  if (!isFiniteInRange(profile.tdee, 500, 10000)) {
+  const advancedEnabled = profile.advancedEnabled ?? profile.equation !== "average";
+  if (!advancedEnabled && profile.equation !== "average") {
+    return null;
+  }
+  if (!isFiniteInRange(profile.tdee, 1, 10000)
+    || !Number.isInteger(profile.tdee)
+    || profile.tdee + profile.goalAdjustment < 50) {
+    return null;
+  }
+  const estimates = calculateTdeeEstimates({
+    age: profile.age,
+    weightKg: profile.weightKg,
+    heightCm: profile.heightCm,
+    sex: profile.sex,
+    activity: profile.activity,
+    bodyFat: profile.bodyFat
+  });
+  if (selectTdeeEstimate(estimates, profile.equation) !== profile.tdee) {
     return null;
   }
   return { ...profile };

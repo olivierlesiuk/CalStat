@@ -1,39 +1,43 @@
 import { clearTdeeProfile, getTextScale, getTheme, setTextScale, setTheme } from "./storage.js";
+import {
+  applyLocale,
+  getLocale,
+  navigateToLocale,
+  pageUrl,
+  redirectToSavedLocale,
+  translate
+} from "./locale.js";
 
 function createLink(label, href) {
   const link = document.createElement("a");
-  link.href = href;
-  link.textContent = label;
+  link.href = pageUrl(getLocale(), href);
+  link.textContent = translate(label);
   return link;
 }
 
 function createButton(label, accessibleName) {
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = label;
-  button.setAttribute("aria-label", accessibleName);
+  button.textContent = translate(label);
+  button.setAttribute("aria-label", translate(accessibleName));
   return button;
 }
 
 function createLanguageSelect() {
   const select = document.createElement("select");
-  select.setAttribute("aria-label", "Language");
+  select.setAttribute("aria-label", translate("Language"));
 
-  const options = [
-    ["en", "EN", false],
-    ["pl", "PL - Coming soon", true],
-    ["es", "ES - Coming soon", true],
-    ["de", "DE - Coming soon", true]
-  ];
+  const options = [["en", "EN"], ["pl", "PL"], ["es", "ES"], ["de", "DE"]];
 
-  options.forEach(([value, label, disabled]) => {
+  options.forEach(([value, label]) => {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = label;
-    option.disabled = disabled;
     select.append(option);
   });
 
+  select.value = getLocale();
+  select.addEventListener("change", () => navigateToLocale(select.value));
   return select;
 }
 
@@ -44,9 +48,16 @@ function mountNavigation() {
   }
 
   const nav = document.createElement("nav");
-  nav.setAttribute("aria-label", "Main navigation");
+  nav.setAttribute("aria-label", translate("Main navigation"));
+  const brandLink = createLink("CalStat", "index.html");
+  brandLink.className = "site-brand";
+  const brandMark = document.createElement("img");
+  brandMark.src = "/assets/avocado-with-a-smile-svgrepo-com.svg";
+  brandMark.alt = "";
+  brandMark.setAttribute("aria-hidden", "true");
+  brandLink.prepend(brandMark);
   nav.append(
-    createLink("CalStat", "index.html"),
+    brandLink,
     createLink("Metrics", "mode.html"),
     createLink("Catalog", "catalog.html"),
     createLink("TDEE", "tdee.html")
@@ -64,11 +75,11 @@ function mountNavigation() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.scale = textScale;
     themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-    themeToggle.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.title = translate(theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     scaleToggle.setAttribute("aria-pressed", String(textScale === "large"));
     scaleToggle.setAttribute(
       "aria-label",
-      textScale === "large" ? "Use normal text size" : "Increase text size"
+      translate(textScale === "large" ? "Use normal text size" : "Increase text size")
     );
   }
 
@@ -103,5 +114,8 @@ function mountTdeeReset() {
   footer.append(button);
 }
 
-mountNavigation();
-mountTdeeReset();
+if (!redirectToSavedLocale()) {
+  applyLocale();
+  mountNavigation();
+  mountTdeeReset();
+}

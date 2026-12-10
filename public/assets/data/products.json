@@ -4,7 +4,11 @@
     "name": "Black Filter Coffee",
     "brand": "CalStat Mock",
     "category": "Coffees",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "mug",
@@ -22,16 +26,25 @@
     "per100": {
       "kcal": 1,
       "sugar_g": 0,
-      "caffeine_mg": 40
+      "caffeine_mg": 40,
+      "protein_g": 0.1,
+      "carbs_g": 0,
+      "fat_g": 0
     },
-    "alternatives": ["unsweetened-green-tea-250"]
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "unsweetened-green-tea-250",
     "name": "Unsweetened Green Tea",
     "brand": "CalStat Mock",
     "category": "Teas",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": true,
     "isHealthyChoice": true,
     "vesselType": "mug",
@@ -49,7 +62,10 @@
     "per100": {
       "kcal": 1,
       "sugar_g": 0,
-      "caffeine_mg": 12
+      "caffeine_mg": 12,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
     },
     "alternatives": []
   },
@@ -58,7 +74,11 @@
     "name": "Coca-Cola Classic",
     "brand": "Coca-Cola",
     "category": "Soft Drinks",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -76,16 +96,24 @@
     "per100": {
       "kcal": 42,
       "sugar_g": 10.6,
-      "caffeine_mg": 9.7
+      "caffeine_mg": 9.7,
+      "protein_g": 0,
+      "carbs_g": 10.6,
+      "fat_g": 0
     },
-    "alternatives": ["unsweetened-green-tea-250"]
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "apple-with-skin-180",
     "name": "Apple with Skin",
     "brand": "CalStat Mock",
     "category": "Fruits",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
@@ -103,7 +131,10 @@
     "per100": {
       "kcal": 52,
       "sugar_g": 10.4,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0.3,
+      "carbs_g": 13.8,
+      "fat_g": 0.2
     },
     "alternatives": []
   },
@@ -112,7 +143,10 @@
     "name": "Chicken Noodle Soup",
     "brand": "CalStat Mock",
     "category": "Dishes",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "bowl",
@@ -130,7 +164,10 @@
     "per100": {
       "kcal": 45,
       "sugar_g": 0.8,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 3.2,
+      "carbs_g": 5.6,
+      "fat_g": 1.2
     },
     "alternatives": []
   },
@@ -139,7 +176,11 @@
     "name": "Espresso",
     "brand": "CalStat Mock",
     "category": "Coffees",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "mug",
@@ -157,16 +198,25 @@
     "per100": {
       "kcal": 9,
       "sugar_g": 0.2,
-      "caffeine_mg": 212
+      "caffeine_mg": 212,
+      "protein_g": 0.1,
+      "carbs_g": 1.7,
+      "fat_g": 0.2
     },
-    "alternatives": ["unsweetened-green-tea-250"]
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "caramel-macchiato-250",
     "name": "Caramel Macchiato",
     "brand": "CalStat Mock",
     "category": "Coffees",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "mug",
@@ -184,16 +234,26 @@
     "per100": {
       "kcal": 64,
       "sugar_g": 8.3,
-      "caffeine_mg": 28
+      "caffeine_mg": 28,
+      "protein_g": 3.1,
+      "carbs_g": 8.3,
+      "fat_g": 2.7
     },
-    "alternatives": ["black-filter-coffee-250", "unsweetened-green-tea-250"]
+    "alternatives": [
+      "black-filter-coffee-250",
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "canned-iced-latte-250",
     "name": "Canned Iced Latte",
     "brand": "CalStat Mock",
     "category": "Coffees",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -211,16 +271,26 @@
     "per100": {
       "kcal": 44,
       "sugar_g": 5,
-      "caffeine_mg": 25
+      "caffeine_mg": 25,
+      "protein_g": 2.7,
+      "carbs_g": 5,
+      "fat_g": 1.5
     },
-    "alternatives": ["black-filter-coffee-250", "unsweetened-green-tea-250"]
+    "alternatives": [
+      "black-filter-coffee-250",
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "earl-grey-tea-250",
     "name": "Earl Grey Tea",
     "brand": "CalStat Mock",
     "category": "Teas",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": true,
     "isHealthyChoice": true,
     "vesselType": "mug",
@@ -238,7 +308,10 @@
     "per100": {
       "kcal": 1,
       "sugar_g": 0,
-      "caffeine_mg": 20
+      "caffeine_mg": 20,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
     },
     "alternatives": []
   },
@@ -247,7 +320,11 @@
     "name": "Matcha Latte",
     "brand": "CalStat Mock",
     "category": "Teas",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": true,
     "isHealthyChoice": false,
     "vesselType": "mug",
@@ -265,16 +342,25 @@
     "per100": {
       "kcal": 48,
       "sugar_g": 5,
-      "caffeine_mg": 20
+      "caffeine_mg": 20,
+      "protein_g": 2.7,
+      "carbs_g": 6.8,
+      "fat_g": 2.1
     },
-    "alternatives": ["unsweetened-green-tea-250"]
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "sweetened-peach-tea-500",
     "name": "Sweetened Bottled Peach Tea",
     "brand": "CalStat Mock",
     "category": "Teas",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": true,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -292,16 +378,25 @@
     "per100": {
       "kcal": 31,
       "sugar_g": 7.3,
-      "caffeine_mg": 6
+      "caffeine_mg": 6,
+      "protein_g": 0,
+      "carbs_g": 7.3,
+      "fat_g": 0
     },
-    "alternatives": ["unsweetened-green-tea-250"]
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "red-bull-energy-drink-250",
     "name": "Red Bull Energy Drink",
     "brand": "Red Bull",
     "category": "Energy Drinks",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -319,16 +414,26 @@
     "per100": {
       "kcal": 46,
       "sugar_g": 11,
-      "caffeine_mg": 32
+      "caffeine_mg": 32,
+      "protein_g": 0,
+      "carbs_g": 11,
+      "fat_g": 0
     },
-    "alternatives": ["perrier-lemon-water-330", "unsweetened-green-tea-250"]
+    "alternatives": [
+      "perrier-lemon-water-330",
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "monster-energy-original-500",
     "name": "Monster Energy Original",
     "brand": "Monster Energy",
     "category": "Energy Drinks",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -346,16 +451,25 @@
     "per100": {
       "kcal": 46,
       "sugar_g": 11,
-      "caffeine_mg": 32
+      "caffeine_mg": 32,
+      "protein_g": 0,
+      "carbs_g": 11,
+      "fat_g": 0
     },
-    "alternatives": ["perrier-lemon-water-330", "unsweetened-green-tea-250"]
+    "alternatives": [
+      "perrier-lemon-water-330",
+      "unsweetened-green-tea-250"
+    ]
   },
   {
     "id": "sprite-330",
     "name": "Sprite",
     "brand": "Sprite",
     "category": "Soft Drinks",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -373,16 +487,24 @@
     "per100": {
       "kcal": 39,
       "sugar_g": 9.7,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 9.7,
+      "fat_g": 0
     },
-    "alternatives": ["perrier-lemon-water-330"]
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "orange-juice-100-percent-250",
     "name": "Orange Juice 100%",
     "brand": "CalStat Mock",
     "category": "Juices",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "glass",
@@ -400,7 +522,10 @@
     "per100": {
       "kcal": 45,
       "sugar_g": 8.4,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0.7,
+      "carbs_g": 10.4,
+      "fat_g": 0.2
     },
     "alternatives": []
   },
@@ -409,7 +534,10 @@
     "name": "Apple Juice 100%",
     "brand": "CalStat Mock",
     "category": "Juices",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -427,16 +555,24 @@
     "per100": {
       "kcal": 46,
       "sugar_g": 9.6,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0.1,
+      "carbs_g": 11.3,
+      "fat_g": 0.1
     },
-    "alternatives": ["apple-with-skin-180"]
+    "alternatives": [
+      "apple-with-skin-180"
+    ]
   },
   {
     "id": "sweetened-lemonade-250",
     "name": "Sweetened Lemonade",
     "brand": "CalStat Mock",
     "category": "Juices",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -454,16 +590,24 @@
     "per100": {
       "kcal": 40,
       "sugar_g": 9.4,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 10,
+      "fat_g": 0
     },
-    "alternatives": ["perrier-lemon-water-330"]
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "perrier-lemon-water-330",
     "name": "Lemon Flavored Sparkling Mineral Water",
     "brand": "Perrier",
     "category": "Popular Drink Brands",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "glass",
@@ -481,7 +625,10 @@
     "per100": {
       "kcal": 0,
       "sugar_g": 0,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
     },
     "alternatives": []
   },
@@ -490,7 +637,11 @@
     "name": "Coca-Cola Zero Sugar",
     "brand": "Coca-Cola",
     "category": "Popular Drink Brands",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -508,16 +659,24 @@
     "per100": {
       "kcal": 0.3,
       "sugar_g": 0,
-      "caffeine_mg": 9.6
+      "caffeine_mg": 9.6,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
     },
-    "alternatives": ["perrier-lemon-water-330"]
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "gatorade-thirst-quencher-591",
     "name": "Gatorade Thirst Quencher",
     "brand": "Gatorade",
     "category": "Popular Drink Brands",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
@@ -535,7 +694,10 @@
     "per100": {
       "kcal": 24,
       "sugar_g": 5.9,
-      "caffeine_mg": 0
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 5.9,
+      "fat_g": 0
     },
     "alternatives": []
   },
@@ -544,15 +706,32 @@
     "name": "Polish Żurek Soup",
     "brand": "CalStat Mock",
     "category": "Dishes",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "bowl",
     "paletteColor": "rgba(190, 153, 94, 0.92)",
     "description": "Traditional sour rye soup with vegetables and egg.",
-    "defaultServing": { "amount": 350, "unit": "g", "label": "1 bowl (350 g)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 68, "sugar_g": 1.8, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 350,
+      "unit": "g",
+      "label": "1 bowl (350 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 68,
+      "sugar_g": 1.8,
+      "caffeine_mg": 0,
+      "protein_g": 3,
+      "carbs_g": 6,
+      "fat_g": 3
+    },
     "alternatives": []
   },
   {
@@ -560,15 +739,32 @@
     "name": "Oatmeal with Berries",
     "brand": "CalStat Mock",
     "category": "Dishes",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "bowl",
     "paletteColor": "rgba(186, 151, 105, 0.9)",
     "description": "Cooked oats topped with fresh mixed berries.",
-    "defaultServing": { "amount": 300, "unit": "g", "label": "1 bowl (300 g)" },
-    "density": { "gramsPerTeaspoon": 3.5, "gramsPerTablespoon": 10.5 },
-    "per100": { "kcal": 90, "sugar_g": 4.5, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 300,
+      "unit": "g",
+      "label": "1 bowl (300 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.5,
+      "gramsPerTablespoon": 10.5
+    },
+    "per100": {
+      "kcal": 90,
+      "sugar_g": 4.5,
+      "caffeine_mg": 0,
+      "protein_g": 3.5,
+      "carbs_g": 15,
+      "fat_g": 2
+    },
     "alternatives": []
   },
   {
@@ -576,15 +772,32 @@
     "name": "Banana",
     "brand": "CalStat Mock",
     "category": "Fruits",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(222, 190, 71, 0.9)",
     "description": "A medium ripe banana without its peel.",
-    "defaultServing": { "amount": 118, "unit": "g", "label": "1 medium banana (118 g)" },
-    "density": { "gramsPerTeaspoon": 5.5, "gramsPerTablespoon": 16.5 },
-    "per100": { "kcal": 89, "sugar_g": 12.2, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 118,
+      "unit": "g",
+      "label": "1 medium banana (118 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5.5,
+      "gramsPerTablespoon": 16.5
+    },
+    "per100": {
+      "kcal": 89,
+      "sugar_g": 12.2,
+      "caffeine_mg": 0,
+      "protein_g": 1.1,
+      "carbs_g": 22.8,
+      "fat_g": 0.3
+    },
     "alternatives": []
   },
   {
@@ -592,15 +805,32 @@
     "name": "Steamed Broccoli",
     "brand": "CalStat Mock",
     "category": "Vegetables",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(78, 132, 75, 0.9)",
     "description": "Plain steamed broccoli florets without added sauce.",
-    "defaultServing": { "amount": 100, "unit": "g", "label": "1 side serving (100 g)" },
-    "density": { "gramsPerTeaspoon": 3.1, "gramsPerTablespoon": 9.3 },
-    "per100": { "kcal": 35, "sugar_g": 1.7, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 side serving (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.1,
+      "gramsPerTablespoon": 9.3
+    },
+    "per100": {
+      "kcal": 35,
+      "sugar_g": 1.7,
+      "caffeine_mg": 0,
+      "protein_g": 2.4,
+      "carbs_g": 7.2,
+      "fat_g": 0.4
+    },
     "alternatives": []
   },
   {
@@ -608,15 +838,32 @@
     "name": "Grilled Chicken Breast",
     "brand": "CalStat Mock",
     "category": "Meats",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(184, 142, 106, 0.9)",
     "description": "Skinless chicken breast grilled without a sugary glaze.",
-    "defaultServing": { "amount": 150, "unit": "g", "label": "1 breast portion (150 g)" },
-    "density": { "gramsPerTeaspoon": 3.3, "gramsPerTablespoon": 10 },
-    "per100": { "kcal": 165, "sugar_g": 0, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 150,
+      "unit": "g",
+      "label": "1 breast portion (150 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.3,
+      "gramsPerTablespoon": 10
+    },
+    "per100": {
+      "kcal": 165,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 31,
+      "carbs_g": 0,
+      "fat_g": 3.6
+    },
     "alternatives": []
   },
   {
@@ -624,47 +871,102 @@
     "name": "Butter Croissant",
     "brand": "CalStat Mock",
     "category": "Pastries",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(196, 151, 88, 0.9)",
     "description": "A plain flaky pastry made with butter.",
-    "defaultServing": { "amount": 60, "unit": "g", "label": "1 croissant (60 g)" },
-    "density": { "gramsPerTeaspoon": 2.5, "gramsPerTablespoon": 7.5 },
-    "per100": { "kcal": 406, "sugar_g": 7.6, "caffeine_mg": 0 },
-    "alternatives": ["oatmeal-berries-300"]
+    "defaultServing": {
+      "amount": 60,
+      "unit": "g",
+      "label": "1 croissant (60 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 2.5,
+      "gramsPerTablespoon": 7.5
+    },
+    "per100": {
+      "kcal": 406,
+      "sugar_g": 7.6,
+      "caffeine_mg": 0,
+      "protein_g": 8.2,
+      "carbs_g": 45.8,
+      "fat_g": 21
+    },
+    "alternatives": [
+      "oatmeal-berries-300"
+    ]
   },
   {
     "id": "glazed-donut-65",
     "name": "Glazed Donut",
     "brand": "CalStat Mock",
     "category": "Pastries",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(174, 123, 80, 0.9)",
     "description": "A yeast-raised donut coated with a thin sugar glaze.",
-    "defaultServing": { "amount": 65, "unit": "g", "label": "1 donut (65 g)" },
-    "density": { "gramsPerTeaspoon": 2.8, "gramsPerTablespoon": 8.4 },
-    "per100": { "kcal": 421, "sugar_g": 22, "caffeine_mg": 0 },
-    "alternatives": ["apple-with-skin-180"]
+    "defaultServing": {
+      "amount": 65,
+      "unit": "g",
+      "label": "1 donut (65 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 2.8,
+      "gramsPerTablespoon": 8.4
+    },
+    "per100": {
+      "kcal": 421,
+      "sugar_g": 22,
+      "caffeine_mg": 0,
+      "protein_g": 4.9,
+      "carbs_g": 51,
+      "fat_g": 22
+    },
+    "alternatives": [
+      "apple-with-skin-180"
+    ]
   },
   {
     "id": "olive-oil-15",
     "name": "Olive Oil",
     "brand": "CalStat Mock",
     "category": "Oils & Condiments",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(165, 151, 58, 0.9)",
     "description": "Extra-virgin olive oil measured as a cooking or dressing ingredient.",
-    "defaultServing": { "amount": 15, "unit": "ml", "label": "1 tablespoon (15 ml)" },
-    "density": { "gramsPerTeaspoon": 4.5, "gramsPerTablespoon": 13.5 },
-    "per100": { "kcal": 884, "sugar_g": 0, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 15,
+      "unit": "ml",
+      "label": "1 tablespoon (15 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4.5,
+      "gramsPerTablespoon": 13.5
+    },
+    "per100": {
+      "kcal": 884,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 100
+    },
     "alternatives": []
   },
   {
@@ -672,15 +974,32 @@
     "name": "Butter",
     "brand": "CalStat Mock",
     "category": "Oils & Condiments",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(227, 195, 91, 0.92)",
     "description": "Salted dairy butter measured as a spread or cooking ingredient.",
-    "defaultServing": { "amount": 14, "unit": "g", "label": "1 tablespoon (14 g)" },
-    "density": { "gramsPerTeaspoon": 4.7, "gramsPerTablespoon": 14 },
-    "per100": { "kcal": 717, "sugar_g": 0.1, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 14,
+      "unit": "g",
+      "label": "1 tablespoon (14 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4.7,
+      "gramsPerTablespoon": 14
+    },
+    "per100": {
+      "kcal": 717,
+      "sugar_g": 0.1,
+      "caffeine_mg": 0,
+      "protein_g": 0.9,
+      "carbs_g": 0.1,
+      "fat_g": 81.1
+    },
     "alternatives": []
   },
   {
@@ -688,31 +1007,67 @@
     "name": "Potato Chips",
     "brand": "CalStat Mock",
     "category": "Snacks",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(203, 174, 104, 0.92)",
     "description": "Thin salted potato chips fried until crisp.",
-    "defaultServing": { "amount": 28, "unit": "g", "label": "1 small serving (28 g)" },
-    "density": { "gramsPerTeaspoon": 2, "gramsPerTablespoon": 6 },
-    "per100": { "kcal": 536, "sugar_g": 0.3, "caffeine_mg": 0 },
-    "alternatives": ["almonds-28"]
+    "defaultServing": {
+      "amount": 28,
+      "unit": "g",
+      "label": "1 small serving (28 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 2,
+      "gramsPerTablespoon": 6
+    },
+    "per100": {
+      "kcal": 536,
+      "sugar_g": 0.3,
+      "caffeine_mg": 0,
+      "protein_g": 6.6,
+      "carbs_g": 53,
+      "fat_g": 34
+    },
+    "alternatives": [
+      "almonds-28"
+    ]
   },
   {
     "id": "almonds-28",
     "name": "Unsalted Almonds",
     "brand": "CalStat Mock",
     "category": "Snacks",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(151, 111, 73, 0.9)",
     "description": "A small portion of plain unsalted almonds.",
-    "defaultServing": { "amount": 28, "unit": "g", "label": "1 small handful (28 g)" },
-    "density": { "gramsPerTeaspoon": 2.3, "gramsPerTablespoon": 7 },
-    "per100": { "kcal": 579, "sugar_g": 4.4, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 28,
+      "unit": "g",
+      "label": "1 small handful (28 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 2.3,
+      "gramsPerTablespoon": 7
+    },
+    "per100": {
+      "kcal": 579,
+      "sugar_g": 4.4,
+      "caffeine_mg": 0,
+      "protein_g": 21.2,
+      "carbs_g": 21.6,
+      "fat_g": 49.9
+    },
     "alternatives": []
   },
   {
@@ -720,63 +1075,137 @@
     "name": "Milk Chocolate",
     "brand": "CalStat Mock",
     "category": "Candy",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(111, 65, 50, 0.94)",
     "description": "A small portion of sweetened milk chocolate.",
-    "defaultServing": { "amount": 40, "unit": "g", "label": "1 small bar (40 g)" },
-    "density": { "gramsPerTeaspoon": 4, "gramsPerTablespoon": 12 },
-    "per100": { "kcal": 535, "sugar_g": 50, "caffeine_mg": 20 },
-    "alternatives": ["banana-118"]
+    "defaultServing": {
+      "amount": 40,
+      "unit": "g",
+      "label": "1 small bar (40 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 535,
+      "sugar_g": 50,
+      "caffeine_mg": 20,
+      "protein_g": 7.7,
+      "carbs_g": 59.4,
+      "fat_g": 29.7
+    },
+    "alternatives": [
+      "banana-118"
+    ]
   },
   {
     "id": "cheeseburger-215",
     "name": "Cheeseburger",
     "brand": "CalStat Mock",
     "category": "Fast Food",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(166, 105, 62, 0.92)",
     "description": "A beef patty with cheese, bun, and standard condiments.",
-    "defaultServing": { "amount": 215, "unit": "g", "label": "1 cheeseburger (215 g)" },
-    "density": { "gramsPerTeaspoon": 4, "gramsPerTablespoon": 12 },
-    "per100": { "kcal": 295, "sugar_g": 5.5, "caffeine_mg": 0 },
-    "alternatives": ["grilled-chicken-breast-150"]
+    "defaultServing": {
+      "amount": 215,
+      "unit": "g",
+      "label": "1 cheeseburger (215 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 295,
+      "sugar_g": 5.5,
+      "caffeine_mg": 0,
+      "protein_g": 17,
+      "carbs_g": 30,
+      "fat_g": 14
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
   },
   {
     "id": "french-fries-117",
     "name": "French Fries",
     "brand": "CalStat Mock",
     "category": "Fast Food",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(218, 175, 76, 0.92)",
     "description": "A small fast-food serving of salted fried potato strips.",
-    "defaultServing": { "amount": 117, "unit": "g", "label": "1 small serving (117 g)" },
-    "density": { "gramsPerTeaspoon": 3, "gramsPerTablespoon": 9 },
-    "per100": { "kcal": 312, "sugar_g": 0.3, "caffeine_mg": 0 },
-    "alternatives": ["steamed-broccoli-100"]
+    "defaultServing": {
+      "amount": 117,
+      "unit": "g",
+      "label": "1 small serving (117 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 312,
+      "sugar_g": 0.3,
+      "caffeine_mg": 0,
+      "protein_g": 3.4,
+      "carbs_g": 41,
+      "fat_g": 15
+    },
+    "alternatives": [
+      "steamed-broccoli-100"
+    ]
   },
   {
     "id": "greek-yogurt-berry-bowl-200",
     "name": "Greek Yogurt and Berry Bowl",
     "brand": "CalStat Mock",
     "category": "Dishes",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "bowl",
     "paletteColor": "rgba(194, 117, 103, 0.88)",
     "description": "Plain Greek yogurt topped with fresh berries.",
-    "defaultServing": { "amount": 200, "unit": "g", "label": "1 bowl (200 g)" },
-    "density": { "gramsPerTeaspoon": 5.2, "gramsPerTablespoon": 15.6 },
-    "per100": { "kcal": 97, "sugar_g": 5.7, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 200,
+      "unit": "g",
+      "label": "1 bowl (200 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5.2,
+      "gramsPerTablespoon": 15.6
+    },
+    "per100": {
+      "kcal": 97,
+      "sugar_g": 5.7,
+      "caffeine_mg": 0,
+      "protein_g": 8.8,
+      "carbs_g": 12,
+      "fat_g": 2.5
+    },
     "alternatives": []
   },
   {
@@ -784,15 +1213,33 @@
     "name": "Unsweetened Iced Green Tea",
     "brand": "CalStat Mock",
     "category": "Teas",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": true,
     "isHealthyChoice": true,
     "vesselType": "glass",
     "paletteColor": "rgba(127, 154, 91, 0.86)",
     "description": "Chilled green tea served without added sweetener.",
-    "defaultServing": { "amount": 330, "unit": "ml", "label": "1 glass (330 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 1, "sugar_g": 0, "caffeine_mg": 12 },
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 glass (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 12,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
     "alternatives": []
   },
   {
@@ -800,79 +1247,175 @@
     "name": "Cappuccino",
     "brand": "CalStat Mock",
     "category": "Coffees",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "mug",
     "paletteColor": "rgba(164, 125, 88, 0.9)",
     "description": "Espresso topped with steamed milk and milk foam.",
-    "defaultServing": { "amount": 240, "unit": "ml", "label": "1 cappuccino (240 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 48, "sugar_g": 3.2, "caffeine_mg": 31 },
-    "alternatives": ["black-filter-coffee-250"]
+    "defaultServing": {
+      "amount": 240,
+      "unit": "ml",
+      "label": "1 cappuccino (240 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 48,
+      "sugar_g": 3.2,
+      "caffeine_mg": 31,
+      "protein_g": 3.2,
+      "carbs_g": 4.5,
+      "fat_g": 2.1
+    },
+    "alternatives": [
+      "black-filter-coffee-250"
+    ]
   },
   {
     "id": "sugar-free-energy-drink-250",
     "name": "Sugar-Free Energy Drink",
     "brand": "CalStat Mock",
     "category": "Energy Drinks",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
     "paletteColor": "rgba(118, 161, 130, 0.88)",
     "description": "Caffeinated carbonated energy drink sweetened without sugar.",
-    "defaultServing": { "amount": 250, "unit": "ml", "label": "1 can (250 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 3, "sugar_g": 0, "caffeine_mg": 32 },
-    "alternatives": ["perrier-lemon-water-330"]
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 can (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 3,
+      "sugar_g": 0,
+      "caffeine_mg": 32,
+      "protein_g": 0,
+      "carbs_g": 0.7,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "pepsi-cola-330",
     "name": "Pepsi Cola",
     "brand": "Pepsi",
     "category": "Popular Drink Brands",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
     "paletteColor": "rgba(61, 58, 83, 0.92)",
     "description": "Cola soft drink sweetened with sugar and containing caffeine.",
-    "defaultServing": { "amount": 330, "unit": "ml", "label": "1 can (330 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 42, "sugar_g": 10.6, "caffeine_mg": 10.7 },
-    "alternatives": ["perrier-lemon-water-330"]
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 42,
+      "sugar_g": 10.6,
+      "caffeine_mg": 10.7,
+      "protein_g": 0,
+      "carbs_g": 10.6,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "ginger-ale-330",
     "name": "Ginger Ale",
     "brand": "CalStat Mock",
     "category": "Soft Drinks",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "glass",
     "paletteColor": "rgba(203, 174, 108, 0.88)",
     "description": "A sweetened ginger-flavored carbonated soft drink.",
-    "defaultServing": { "amount": 330, "unit": "ml", "label": "1 can (330 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 34, "sugar_g": 8.5, "caffeine_mg": 0 },
-    "alternatives": ["perrier-lemon-water-330"]
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 34,
+      "sugar_g": 8.5,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 8.5,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
   },
   {
     "id": "tomato-juice-200",
     "name": "Tomato Juice",
     "brand": "CalStat Mock",
     "category": "Juices",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "glass",
     "paletteColor": "rgba(180, 77, 59, 0.9)",
     "description": "Unsweetened tomato juice served as a small drink portion.",
-    "defaultServing": { "amount": 200, "unit": "ml", "label": "1 small glass (200 ml)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 17, "sugar_g": 2.6, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 200,
+      "unit": "ml",
+      "label": "1 small glass (200 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 17,
+      "sugar_g": 2.6,
+      "caffeine_mg": 0,
+      "protein_g": 0.8,
+      "carbs_g": 3.5,
+      "fat_g": 0.1
+    },
     "alternatives": []
   },
   {
@@ -880,31 +1423,67 @@
     "name": "Chicken Ramen Soup",
     "brand": "CalStat Mock",
     "category": "Dishes",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "bowl",
     "paletteColor": "rgba(190, 145, 82, 0.92)",
     "description": "A bowl of noodles in chicken broth with vegetables.",
-    "defaultServing": { "amount": 400, "unit": "g", "label": "1 bowl (400 g)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 75, "sugar_g": 1.2, "caffeine_mg": 0 },
-    "alternatives": ["greek-yogurt-berry-bowl-200"]
+    "defaultServing": {
+      "amount": 400,
+      "unit": "g",
+      "label": "1 bowl (400 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 75,
+      "sugar_g": 1.2,
+      "caffeine_mg": 0,
+      "protein_g": 4,
+      "carbs_g": 10,
+      "fat_g": 2
+    },
+    "alternatives": [
+      "greek-yogurt-berry-bowl-200"
+    ]
   },
   {
     "id": "blueberries-100",
     "name": "Blueberries",
     "brand": "CalStat Mock",
     "category": "Fruits",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "bowl",
     "paletteColor": "rgba(83, 103, 154, 0.9)",
     "description": "A small bowl of fresh blueberries.",
-    "defaultServing": { "amount": 100, "unit": "g", "label": "1 small bowl (100 g)" },
-    "density": { "gramsPerTeaspoon": 5, "gramsPerTablespoon": 15 },
-    "per100": { "kcal": 57, "sugar_g": 10, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 small bowl (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 57,
+      "sugar_g": 10,
+      "caffeine_mg": 0,
+      "protein_g": 0.7,
+      "carbs_g": 14.5,
+      "fat_g": 0.3
+    },
     "alternatives": []
   },
   {
@@ -912,15 +1491,32 @@
     "name": "Raw Spinach",
     "brand": "CalStat Mock",
     "category": "Vegetables",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(62, 115, 77, 0.9)",
     "description": "Fresh raw spinach leaves without dressing.",
-    "defaultServing": { "amount": 100, "unit": "g", "label": "1 salad portion (100 g)" },
-    "density": { "gramsPerTeaspoon": 1, "gramsPerTablespoon": 3 },
-    "per100": { "kcal": 23, "sugar_g": 0.4, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 salad portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 1,
+      "gramsPerTablespoon": 3
+    },
+    "per100": {
+      "kcal": 23,
+      "sugar_g": 0.4,
+      "caffeine_mg": 0,
+      "protein_g": 2.9,
+      "carbs_g": 3.6,
+      "fat_g": 0.4
+    },
     "alternatives": []
   },
   {
@@ -928,47 +1524,102 @@
     "name": "Grilled Salmon",
     "brand": "CalStat Mock",
     "category": "Meats",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "plate",
     "paletteColor": "rgba(207, 123, 92, 0.9)",
     "description": "A plain grilled salmon fillet without a sweet glaze.",
-    "defaultServing": { "amount": 150, "unit": "g", "label": "1 fillet portion (150 g)" },
-    "density": { "gramsPerTeaspoon": 3.3, "gramsPerTablespoon": 10 },
-    "per100": { "kcal": 206, "sugar_g": 0, "caffeine_mg": 0 },
-    "alternatives": ["grilled-chicken-breast-150"]
+    "defaultServing": {
+      "amount": 150,
+      "unit": "g",
+      "label": "1 fillet portion (150 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.3,
+      "gramsPerTablespoon": 10
+    },
+    "per100": {
+      "kcal": 206,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 22,
+      "carbs_g": 0,
+      "fat_g": 12
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
   },
   {
     "id": "blueberry-muffin-113",
     "name": "Blueberry Muffin",
     "brand": "CalStat Mock",
     "category": "Pastries",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(171, 126, 87, 0.9)",
     "description": "A bakery-style muffin with blueberries and added sugar.",
-    "defaultServing": { "amount": 113, "unit": "g", "label": "1 muffin (113 g)" },
-    "density": { "gramsPerTeaspoon": 3, "gramsPerTablespoon": 9 },
-    "per100": { "kcal": 377, "sugar_g": 29, "caffeine_mg": 0 },
-    "alternatives": ["blueberries-100"]
+    "defaultServing": {
+      "amount": 113,
+      "unit": "g",
+      "label": "1 muffin (113 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 377,
+      "sugar_g": 29,
+      "caffeine_mg": 0,
+      "protein_g": 5,
+      "carbs_g": 54,
+      "fat_g": 16
+    },
+    "alternatives": [
+      "blueberries-100"
+    ]
   },
   {
     "id": "honey-21",
     "name": "Honey",
     "brand": "CalStat Mock",
     "category": "Oils & Condiments",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(197, 149, 52, 0.92)",
     "description": "Honey measured as a sweetener added to food or drinks.",
-    "defaultServing": { "amount": 21, "unit": "g", "label": "1 tablespoon (21 g)" },
-    "density": { "gramsPerTeaspoon": 7, "gramsPerTablespoon": 21 },
-    "per100": { "kcal": 304, "sugar_g": 82.1, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 21,
+      "unit": "g",
+      "label": "1 tablespoon (21 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 7,
+      "gramsPerTablespoon": 21
+    },
+    "per100": {
+      "kcal": 304,
+      "sugar_g": 82.1,
+      "caffeine_mg": 0,
+      "protein_g": 0.3,
+      "carbs_g": 82.4,
+      "fat_g": 0
+    },
     "alternatives": []
   },
   {
@@ -976,15 +1627,32 @@
     "name": "Air-Popped Popcorn",
     "brand": "CalStat Mock",
     "category": "Snacks",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": true,
     "vesselType": "bowl",
     "paletteColor": "rgba(226, 200, 126, 0.9)",
     "description": "Plain air-popped popcorn without butter or added sugar.",
-    "defaultServing": { "amount": 24, "unit": "g", "label": "3 cups popped (24 g)" },
-    "density": { "gramsPerTeaspoon": 1.5, "gramsPerTablespoon": 4.5 },
-    "per100": { "kcal": 387, "sugar_g": 0.9, "caffeine_mg": 0 },
+    "defaultServing": {
+      "amount": 24,
+      "unit": "g",
+      "label": "3 cups popped (24 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 1.5,
+      "gramsPerTablespoon": 4.5
+    },
+    "per100": {
+      "kcal": 387,
+      "sugar_g": 0.9,
+      "caffeine_mg": 0,
+      "protein_g": 12.9,
+      "carbs_g": 77.9,
+      "fat_g": 4.5
+    },
     "alternatives": []
   },
   {
@@ -992,31 +1660,1802 @@
     "name": "Dark Chocolate",
     "brand": "CalStat Mock",
     "category": "Candy",
-    "modes": ["calories", "sugar", "caffeine"],
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(83, 54, 45, 0.95)",
     "description": "A small portion of dark chocolate containing cocoa solids.",
-    "defaultServing": { "amount": 40, "unit": "g", "label": "1 small portion (40 g)" },
-    "density": { "gramsPerTeaspoon": 4, "gramsPerTablespoon": 12 },
-    "per100": { "kcal": 598, "sugar_g": 24, "caffeine_mg": 43 },
-    "alternatives": ["banana-118"]
+    "defaultServing": {
+      "amount": 40,
+      "unit": "g",
+      "label": "1 small portion (40 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 598,
+      "sugar_g": 24,
+      "caffeine_mg": 43,
+      "protein_g": 7.8,
+      "carbs_g": 45.9,
+      "fat_g": 42.6
+    },
+    "alternatives": [
+      "banana-118"
+    ]
   },
   {
     "id": "grilled-chicken-wrap-250",
     "name": "Grilled Chicken Wrap",
     "brand": "CalStat Mock",
     "category": "Fast Food",
-    "modes": ["calories", "sugar"],
+    "modes": [
+      "calories",
+      "sugar"
+    ],
     "isTea": false,
     "isHealthyChoice": false,
     "vesselType": "plate",
     "paletteColor": "rgba(174, 137, 85, 0.9)",
     "description": "A fast-food wrap with grilled chicken and vegetables.",
-    "defaultServing": { "amount": 250, "unit": "g", "label": "1 wrap (250 g)" },
-    "density": { "gramsPerTeaspoon": 3.8, "gramsPerTablespoon": 11.4 },
-    "per100": { "kcal": 185, "sugar_g": 3.2, "caffeine_mg": 0 },
-    "alternatives": ["grilled-chicken-breast-150"]
+    "defaultServing": {
+      "amount": 250,
+      "unit": "g",
+      "label": "1 wrap (250 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3.8,
+      "gramsPerTablespoon": 11.4
+    },
+    "per100": {
+      "kcal": 185,
+      "sugar_g": 3.2,
+      "caffeine_mg": 0,
+      "protein_g": 14,
+      "carbs_g": 18,
+      "fat_g": 6.5
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "starbucks-pike-place-240",
+    "name": "Starbucks Pike Place Roast",
+    "brand": "Starbucks",
+    "category": "Coffees",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(83, 54, 45, 0.95)",
+    "description": "Brewed Pike Place Roast coffee, served without additions.",
+    "defaultServing": {
+      "amount": 240,
+      "unit": "ml",
+      "label": "1 tall cup (240 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 65.5,
+      "protein_g": 0.1,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "black-filter-coffee-250"
+    ]
+  },
+  {
+    "id": "starbucks-caffe-latte-240",
+    "name": "Starbucks Caffè Latte",
+    "brand": "Starbucks",
+    "category": "Coffees",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(83, 54, 45, 0.95)",
+    "description": "Espresso blended with steamed milk.",
+    "defaultServing": {
+      "amount": 240,
+      "unit": "ml",
+      "label": "1 cup (240 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 55,
+      "sugar_g": 4.5,
+      "caffeine_mg": 31,
+      "protein_g": 3.4,
+      "carbs_g": 4.5,
+      "fat_g": 2.8
+    },
+    "alternatives": [
+      "black-filter-coffee-250",
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "flat-white-240",
+    "name": "Flat White",
+    "brand": "Generic",
+    "category": "Coffees",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(83, 54, 45, 0.95)",
+    "description": "Espresso with steamed milk and a fine-textured foam.",
+    "defaultServing": {
+      "amount": 240,
+      "unit": "ml",
+      "label": "1 cup (240 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 62,
+      "sugar_g": 4.4,
+      "caffeine_mg": 40,
+      "protein_g": 3.4,
+      "carbs_g": 4.4,
+      "fat_g": 3.3
+    },
+    "alternatives": [
+      "black-filter-coffee-250"
+    ]
+  },
+  {
+    "id": "cafe-mocha-240",
+    "name": "Café Mocha",
+    "brand": "Generic",
+    "category": "Coffees",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(83, 54, 45, 0.95)",
+    "description": "Coffee with milk and chocolate syrup.",
+    "defaultServing": {
+      "amount": 240,
+      "unit": "ml",
+      "label": "1 cup (240 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 65,
+      "sugar_g": 8.8,
+      "caffeine_mg": 25,
+      "protein_g": 2.6,
+      "carbs_g": 9,
+      "fat_g": 2.4
+    },
+    "alternatives": [
+      "black-filter-coffee-250"
+    ]
+  },
+  {
+    "id": "jasmine-green-tea-250",
+    "name": "Jasmine Green Tea",
+    "brand": "Generic",
+    "category": "Teas",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": true,
+    "isHealthyChoice": true,
+    "vesselType": "mug",
+    "paletteColor": "rgba(91, 132, 82, 0.92)",
+    "description": "Unsweetened green tea scented with jasmine.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 12,
+      "protein_g": 0.2,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "english-breakfast-tea-250",
+    "name": "English Breakfast Tea",
+    "brand": "Generic",
+    "category": "Teas",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": true,
+    "isHealthyChoice": true,
+    "vesselType": "mug",
+    "paletteColor": "rgba(91, 132, 82, 0.92)",
+    "description": "Brewed black tea served without milk or sweetener.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 mug (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 1,
+      "sugar_g": 0,
+      "caffeine_mg": 20,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "arizona-green-tea-500",
+    "name": "Arizona Green Tea with Ginseng and Honey",
+    "brand": "AriZona",
+    "category": "Teas",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": true,
+    "isHealthyChoice": false,
+    "vesselType": "mug",
+    "paletteColor": "rgba(91, 132, 82, 0.92)",
+    "description": "Ready-to-drink sweetened green tea beverage.",
+    "defaultServing": {
+      "amount": 500,
+      "unit": "ml",
+      "label": "1 bottle (500 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 25,
+      "sugar_g": 6.67,
+      "caffeine_mg": 2,
+      "protein_g": 0,
+      "carbs_g": 7.08,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "celsius-orange-355",
+    "name": "CELSIUS Sparkling Orange",
+    "brand": "CELSIUS",
+    "category": "Energy Drinks",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(70, 117, 153, 0.92)",
+    "description": "Sugar-free sparkling energy drink with orange flavor.",
+    "defaultServing": {
+      "amount": 355,
+      "unit": "ml",
+      "label": "1 can (355 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0,
+      "sugar_g": 0,
+      "caffeine_mg": 56.3,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "peach-mango-energy-drink-473",
+    "name": "Sugar-Free Peach Mango Energy Drink",
+    "brand": "Generic",
+    "category": "Energy Drinks",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(70, 117, 153, 0.92)",
+    "description": "Sugar-free carbonated energy drink with peach and mango flavor.",
+    "defaultServing": {
+      "amount": 473,
+      "unit": "ml",
+      "label": "1 can (473 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0,
+      "sugar_g": 0,
+      "caffeine_mg": 63.4,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "guayaki-yerba-mate-473",
+    "name": "Yerba Mate Organic Energy Drink",
+    "brand": "Guayakí",
+    "category": "Energy Drinks",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(70, 117, 153, 0.92)",
+    "description": "Sparkling yerba mate beverage with organic cane sugar.",
+    "defaultServing": {
+      "amount": 473,
+      "unit": "ml",
+      "label": "1 can (473 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 26,
+      "sugar_g": 6.1,
+      "caffeine_mg": 31.7,
+      "protein_g": 0,
+      "carbs_g": 6.1,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "unsweetened-green-tea-250"
+    ]
+  },
+  {
+    "id": "fanta-orange-330",
+    "name": "Fanta Orange",
+    "brand": "Fanta",
+    "category": "Soft Drinks",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(188, 94, 57, 0.92)",
+    "description": "Orange-flavored carbonated soft drink.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 45,
+      "sugar_g": 12.6,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 12.6,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "dr-pepper-330",
+    "name": "Dr Pepper",
+    "brand": "Dr Pepper",
+    "category": "Soft Drinks",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(188, 94, 57, 0.92)",
+    "description": "Carbonated soft drink with a blend of fruit and spice flavors.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 42,
+      "sugar_g": 11.2,
+      "caffeine_mg": 11.5,
+      "protein_g": 0,
+      "carbs_g": 11.2,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "root-beer-330",
+    "name": "Root Beer",
+    "brand": "Generic",
+    "category": "Soft Drinks",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(188, 94, 57, 0.92)",
+    "description": "Sweet carbonated root beer beverage.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 41,
+      "sugar_g": 10.8,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 10.8,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "pineapple-juice-250",
+    "name": "Pineapple Juice",
+    "brand": "Generic",
+    "category": "Juices",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(211, 147, 54, 0.92)",
+    "description": "Unsweetened juice made from pineapple.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 53,
+      "sugar_g": 10,
+      "caffeine_mg": 0,
+      "protein_g": 0.4,
+      "carbs_g": 12.9,
+      "fat_g": 0.1
+    },
+    "alternatives": [
+      "orange-juice-100-percent-250"
+    ]
+  },
+  {
+    "id": "cranberry-juice-cocktail-250",
+    "name": "Cranberry Juice Cocktail",
+    "brand": "Generic",
+    "category": "Juices",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(211, 147, 54, 0.92)",
+    "description": "Cranberry beverage sweetened to balance its tart flavor.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 46,
+      "sugar_g": 11.3,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 12,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "carrot-juice-250",
+    "name": "Carrot Juice",
+    "brand": "Generic",
+    "category": "Juices",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "glass",
+    "paletteColor": "rgba(211, 147, 54, 0.92)",
+    "description": "Juice made from carrots without added sugar.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "ml",
+      "label": "1 glass (250 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 40,
+      "sugar_g": 3.9,
+      "caffeine_mg": 0,
+      "protein_g": 0.9,
+      "carbs_g": 9.3,
+      "fat_g": 0.2
+    },
+    "alternatives": [
+      "tomato-juice-200"
+    ]
+  },
+  {
+    "id": "pepsi-zero-sugar-330",
+    "name": "Pepsi Zero Sugar",
+    "brand": "Pepsi",
+    "category": "Popular Drink Brands",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(77, 112, 147, 0.92)",
+    "description": "Zero-sugar cola soft drink.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0,
+      "sugar_g": 0.01,
+      "caffeine_mg": 10.7,
+      "protein_g": 0.04,
+      "carbs_g": 0.06,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "mountain-dew-330",
+    "name": "Mountain Dew",
+    "brand": "Mountain Dew",
+    "category": "Popular Drink Brands",
+    "modes": [
+      "calories",
+      "sugar",
+      "caffeine"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(77, 112, 147, 0.92)",
+    "description": "Citrus-flavored carbonated soft drink.",
+    "defaultServing": {
+      "amount": 330,
+      "unit": "ml",
+      "label": "1 can (330 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 46,
+      "sugar_g": 12.4,
+      "caffeine_mg": 15.5,
+      "protein_g": 0,
+      "carbs_g": 12.4,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "gatorade-zero-591",
+    "name": "Gatorade Zero",
+    "brand": "Gatorade",
+    "category": "Popular Drink Brands",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "glass",
+    "paletteColor": "rgba(77, 112, 147, 0.92)",
+    "description": "Zero-sugar sports drink with electrolytes.",
+    "defaultServing": {
+      "amount": 591,
+      "unit": "ml",
+      "label": "1 bottle (591 ml)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 0,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+    },
+    "alternatives": [
+      "perrier-lemon-water-330"
+    ]
+  },
+  {
+    "id": "lentil-soup-300",
+    "name": "Lentil Soup",
+    "brand": "Generic",
+    "category": "Dishes",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(170, 125, 75, 0.92)",
+    "description": "Cooked lentils in a savory vegetable broth.",
+    "defaultServing": {
+      "amount": 300,
+      "unit": "g",
+      "label": "1 bowl (300 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 70,
+      "sugar_g": 1.8,
+      "caffeine_mg": 0,
+      "protein_g": 4.5,
+      "carbs_g": 12.3,
+      "fat_g": 0.8
+    },
+    "alternatives": [
+      "chicken-noodle-soup-300"
+    ]
+  },
+  {
+    "id": "tomato-soup-300",
+    "name": "Tomato Soup",
+    "brand": "Generic",
+    "category": "Dishes",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(170, 125, 75, 0.92)",
+    "description": "Smooth tomato soup prepared with a light stock.",
+    "defaultServing": {
+      "amount": 300,
+      "unit": "g",
+      "label": "1 bowl (300 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 40,
+      "sugar_g": 3.2,
+      "caffeine_mg": 0,
+      "protein_g": 1.3,
+      "carbs_g": 6.7,
+      "fat_g": 1
+    },
+    "alternatives": [
+      "chicken-noodle-soup-300"
+    ]
+  },
+  {
+    "id": "vegetable-curry-rice-300",
+    "name": "Vegetable Curry with Rice",
+    "brand": "Generic",
+    "category": "Dishes",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(170, 125, 75, 0.92)",
+    "description": "Mixed vegetables and rice in a mild curry sauce.",
+    "defaultServing": {
+      "amount": 300,
+      "unit": "g",
+      "label": "1 bowl (300 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 115,
+      "sugar_g": 3.4,
+      "caffeine_mg": 0,
+      "protein_g": 3.6,
+      "carbs_g": 19.4,
+      "fat_g": 2.8
+    },
+    "alternatives": [
+      "steamed-broccoli-100"
+    ]
+  },
+  {
+    "id": "chicken-rice-bowl-300",
+    "name": "Chicken and Rice Bowl",
+    "brand": "Generic",
+    "category": "Dishes",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(170, 125, 75, 0.92)",
+    "description": "Cooked chicken and rice with a light seasoning.",
+    "defaultServing": {
+      "amount": 300,
+      "unit": "g",
+      "label": "1 bowl (300 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 150,
+      "sugar_g": 1.2,
+      "caffeine_mg": 0,
+      "protein_g": 9,
+      "carbs_g": 18,
+      "fat_g": 4.5
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "macaroni-cheese-250",
+    "name": "Macaroni and Cheese",
+    "brand": "Generic",
+    "category": "Dishes",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "bowl",
+    "paletteColor": "rgba(170, 125, 75, 0.92)",
+    "description": "Pasta in a cheese sauce.",
+    "defaultServing": {
+      "amount": 250,
+      "unit": "g",
+      "label": "1 bowl (250 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 164,
+      "sugar_g": 2.5,
+      "caffeine_mg": 0,
+      "protein_g": 6,
+      "carbs_g": 22,
+      "fat_g": 6
+    },
+    "alternatives": [
+      "greek-yogurt-berry-bowl-200"
+    ]
+  },
+  {
+    "id": "strawberries-100",
+    "name": "Strawberries",
+    "brand": "Generic",
+    "category": "Fruits",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(181, 84, 82, 0.92)",
+    "description": "Fresh raw strawberries.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 cup sliced (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 32,
+      "sugar_g": 4.9,
+      "caffeine_mg": 0,
+      "protein_g": 0.7,
+      "carbs_g": 7.7,
+      "fat_g": 0.3
+    },
+    "alternatives": []
+  },
+  {
+    "id": "orange-130",
+    "name": "Orange",
+    "brand": "Generic",
+    "category": "Fruits",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(181, 84, 82, 0.92)",
+    "description": "Fresh orange flesh without peel.",
+    "defaultServing": {
+      "amount": 130,
+      "unit": "g",
+      "label": "1 medium orange (130 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 47,
+      "sugar_g": 9.4,
+      "caffeine_mg": 0,
+      "protein_g": 0.9,
+      "carbs_g": 11.8,
+      "fat_g": 0.1
+    },
+    "alternatives": []
+  },
+  {
+    "id": "red-grapes-100",
+    "name": "Red Grapes",
+    "brand": "Generic",
+    "category": "Fruits",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(181, 84, 82, 0.92)",
+    "description": "Fresh raw red grapes.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 cup (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 69,
+      "sugar_g": 15.5,
+      "caffeine_mg": 0,
+      "protein_g": 0.7,
+      "carbs_g": 18.1,
+      "fat_g": 0.2
+    },
+    "alternatives": []
+  },
+  {
+    "id": "watermelon-100",
+    "name": "Watermelon",
+    "brand": "Generic",
+    "category": "Fruits",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(181, 84, 82, 0.92)",
+    "description": "Fresh raw watermelon.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 cup diced (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 30,
+      "sugar_g": 6.2,
+      "caffeine_mg": 0,
+      "protein_g": 0.6,
+      "carbs_g": 7.6,
+      "fat_g": 0.2
+    },
+    "alternatives": []
+  },
+  {
+    "id": "carrot-raw-100",
+    "name": "Raw Carrot",
+    "brand": "Generic",
+    "category": "Vegetables",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(82, 133, 87, 0.92)",
+    "description": "Raw carrot served without dip.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 medium carrot (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 41,
+      "sugar_g": 4.7,
+      "caffeine_mg": 0,
+      "protein_g": 0.9,
+      "carbs_g": 9.6,
+      "fat_g": 0.2
+    },
+    "alternatives": []
+  },
+  {
+    "id": "avocado-100",
+    "name": "Avocado",
+    "brand": "Generic",
+    "category": "Vegetables",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(82, 133, 87, 0.92)",
+    "description": "Fresh avocado flesh.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 160,
+      "sugar_g": 0.7,
+      "caffeine_mg": 0,
+      "protein_g": 2,
+      "carbs_g": 8.5,
+      "fat_g": 14.7
+    },
+    "alternatives": []
+  },
+  {
+    "id": "sweet-potato-baked-100",
+    "name": "Baked Sweet Potato",
+    "brand": "Generic",
+    "category": "Vegetables",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(82, 133, 87, 0.92)",
+    "description": "Sweet potato baked without added oil.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 90,
+      "sugar_g": 6.5,
+      "caffeine_mg": 0,
+      "protein_g": 2,
+      "carbs_g": 20.7,
+      "fat_g": 0.2
+    },
+    "alternatives": []
+  },
+  {
+    "id": "cucumber-100",
+    "name": "Cucumber with Peel",
+    "brand": "Generic",
+    "category": "Vegetables",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(82, 133, 87, 0.92)",
+    "description": "Raw cucumber served with its peel.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 cup sliced (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 15,
+      "sugar_g": 1.7,
+      "caffeine_mg": 0,
+      "protein_g": 0.7,
+      "carbs_g": 3.6,
+      "fat_g": 0.1
+    },
+    "alternatives": []
+  },
+  {
+    "id": "turkey-breast-roasted-100",
+    "name": "Roasted Turkey Breast",
+    "brand": "Generic",
+    "category": "Meats",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(160, 96, 75, 0.92)",
+    "description": "Roasted, skinless turkey breast meat.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 135,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 29,
+      "carbs_g": 0,
+      "fat_g": 1.6
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "lean-ground-beef-cooked-100",
+    "name": "Lean Ground Beef, Cooked",
+    "brand": "Generic",
+    "category": "Meats",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(160, 96, 75, 0.92)",
+    "description": "Cooked lean ground beef, drained.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 250,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 26,
+      "carbs_g": 0,
+      "fat_g": 15
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "pork-tenderloin-roasted-100",
+    "name": "Roasted Pork Tenderloin",
+    "brand": "Generic",
+    "category": "Meats",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(160, 96, 75, 0.92)",
+    "description": "Roasted pork tenderloin with visible fat trimmed.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 portion (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 143,
+      "sugar_g": 0,
+      "caffeine_mg": 0,
+      "protein_g": 26,
+      "carbs_g": 0,
+      "fat_g": 3.5
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "plain-bagel-95",
+    "name": "Plain Bagel",
+    "brand": "Generic",
+    "category": "Pastries",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(185, 133, 76, 0.92)",
+    "description": "Plain bakery-style bagel.",
+    "defaultServing": {
+      "amount": 95,
+      "unit": "g",
+      "label": "1 bagel (95 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 275,
+      "sugar_g": 5.2,
+      "caffeine_mg": 0,
+      "protein_g": 10,
+      "carbs_g": 53,
+      "fat_g": 1.5
+    },
+    "alternatives": [
+      "oatmeal-berries-300"
+    ]
+  },
+  {
+    "id": "cinnamon-roll-100",
+    "name": "Cinnamon Roll with Icing",
+    "brand": "Generic",
+    "category": "Pastries",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(185, 133, 76, 0.92)",
+    "description": "Sweet yeast roll with cinnamon filling and icing.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 roll (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 330,
+      "sugar_g": 24,
+      "caffeine_mg": 0,
+      "protein_g": 5,
+      "carbs_g": 53,
+      "fat_g": 10
+    },
+    "alternatives": [
+      "apple-with-skin-180"
+    ]
+  },
+  {
+    "id": "blueberry-scone-100",
+    "name": "Blueberry Scone",
+    "brand": "Generic",
+    "category": "Pastries",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(185, 133, 76, 0.92)",
+    "description": "Crumbly bakery scone with blueberries.",
+    "defaultServing": {
+      "amount": 100,
+      "unit": "g",
+      "label": "1 scone (100 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 360,
+      "sugar_g": 18,
+      "caffeine_mg": 0,
+      "protein_g": 6,
+      "carbs_g": 50,
+      "fat_g": 15
+    },
+    "alternatives": [
+      "blueberries-100"
+    ]
+  },
+  {
+    "id": "mayonnaise-15",
+    "name": "Mayonnaise",
+    "brand": "Generic",
+    "category": "Oils & Condiments",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(197, 149, 52, 0.92)",
+    "description": "Regular mayonnaise made with vegetable oil.",
+    "defaultServing": {
+      "amount": 15,
+      "unit": "g",
+      "label": "1 tablespoon (15 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 680,
+      "sugar_g": 0.6,
+      "caffeine_mg": 0,
+      "protein_g": 1,
+      "carbs_g": 0.6,
+      "fat_g": 75
+    },
+    "alternatives": []
+  },
+  {
+    "id": "ketchup-17",
+    "name": "Tomato Ketchup",
+    "brand": "Generic",
+    "category": "Oils & Condiments",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(197, 149, 52, 0.92)",
+    "description": "Tomato ketchup with added sugar and vinegar.",
+    "defaultServing": {
+      "amount": 17,
+      "unit": "g",
+      "label": "1 tablespoon (17 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 112,
+      "sugar_g": 22.8,
+      "caffeine_mg": 0,
+      "protein_g": 1.3,
+      "carbs_g": 25.8,
+      "fat_g": 0.1
+    },
+    "alternatives": []
+  },
+  {
+    "id": "peanut-butter-32",
+    "name": "Peanut Butter",
+    "brand": "Generic",
+    "category": "Oils & Condiments",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(197, 149, 52, 0.92)",
+    "description": "Smooth peanut butter made from roasted peanuts.",
+    "defaultServing": {
+      "amount": 32,
+      "unit": "g",
+      "label": "2 tablespoons (32 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 588,
+      "sugar_g": 9.2,
+      "caffeine_mg": 0,
+      "protein_g": 25,
+      "carbs_g": 20,
+      "fat_g": 50
+    },
+    "alternatives": []
+  },
+  {
+    "id": "hummus-30",
+    "name": "Hummus",
+    "brand": "Generic",
+    "category": "Snacks",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(180, 130, 59, 0.92)",
+    "description": "Chickpea spread with tahini and lemon.",
+    "defaultServing": {
+      "amount": 30,
+      "unit": "g",
+      "label": "2 tablespoons (30 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 166,
+      "sugar_g": 0.3,
+      "caffeine_mg": 0,
+      "protein_g": 7.9,
+      "carbs_g": 14.3,
+      "fat_g": 9.6
+    },
+    "alternatives": []
+  },
+  {
+    "id": "rice-cake-9",
+    "name": "Plain Rice Cake",
+    "brand": "Generic",
+    "category": "Snacks",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": true,
+    "vesselType": "plate",
+    "paletteColor": "rgba(180, 130, 59, 0.92)",
+    "description": "Puffed brown rice cake without added flavoring.",
+    "defaultServing": {
+      "amount": 9,
+      "unit": "g",
+      "label": "1 cake (9 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 387,
+      "sugar_g": 0.7,
+      "caffeine_mg": 0,
+      "protein_g": 8,
+      "carbs_g": 81,
+      "fat_g": 3
+    },
+    "alternatives": []
+  },
+  {
+    "id": "tortilla-chips-28",
+    "name": "Tortilla Chips",
+    "brand": "Generic",
+    "category": "Snacks",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(180, 130, 59, 0.92)",
+    "description": "Corn tortilla chips, lightly salted.",
+    "defaultServing": {
+      "amount": 28,
+      "unit": "g",
+      "label": "1 ounce (28 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 3,
+      "gramsPerTablespoon": 9
+    },
+    "per100": {
+      "kcal": 497,
+      "sugar_g": 0.5,
+      "caffeine_mg": 0,
+      "protein_g": 7,
+      "carbs_g": 65,
+      "fat_g": 25
+    },
+    "alternatives": [
+      "air-popped-popcorn-24"
+    ]
+  },
+  {
+    "id": "gummy-bears-30",
+    "name": "Gummy Bears",
+    "brand": "Generic",
+    "category": "Candy",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(174, 87, 100, 0.92)",
+    "description": "Fruit-flavored chewy gummy candy.",
+    "defaultServing": {
+      "amount": 30,
+      "unit": "g",
+      "label": "1 small handful (30 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 343,
+      "sugar_g": 46,
+      "caffeine_mg": 0,
+      "protein_g": 6,
+      "carbs_g": 77,
+      "fat_g": 0.1
+    },
+    "alternatives": []
+  },
+  {
+    "id": "jelly-beans-30",
+    "name": "Jelly Beans",
+    "brand": "Generic",
+    "category": "Candy",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(174, 87, 100, 0.92)",
+    "description": "Sugar-coated fruit-flavored jelly candy.",
+    "defaultServing": {
+      "amount": 30,
+      "unit": "g",
+      "label": "1 small handful (30 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 375,
+      "sugar_g": 70,
+      "caffeine_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 94,
+      "fat_g": 0
+    },
+    "alternatives": []
+  },
+  {
+    "id": "caramel-toffee-30",
+    "name": "Caramel Toffee",
+    "brand": "Generic",
+    "category": "Candy",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(174, 87, 100, 0.92)",
+    "description": "Chewy caramel toffee candy.",
+    "defaultServing": {
+      "amount": 30,
+      "unit": "g",
+      "label": "1 portion (30 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 4,
+      "gramsPerTablespoon": 12
+    },
+    "per100": {
+      "kcal": 450,
+      "sugar_g": 64,
+      "caffeine_mg": 0,
+      "protein_g": 1.5,
+      "carbs_g": 79,
+      "fat_g": 14
+    },
+    "alternatives": []
+  },
+  {
+    "id": "mcdonalds-big-mac-215",
+    "name": "Big Mac",
+    "brand": "McDonald's",
+    "category": "Fast Food",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(142, 67, 55, 0.94)",
+    "description": "Two beef patties with cheese, sauce, lettuce, pickle, and sesame bun.",
+    "defaultServing": {
+      "amount": 215,
+      "unit": "g",
+      "label": "1 burger (215 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 257,
+      "sugar_g": 5.3,
+      "caffeine_mg": 0,
+      "protein_g": 12.5,
+      "carbs_g": 19,
+      "fat_g": 13.3
+    },
+    "alternatives": [
+      "grilled-chicken-wrap-250"
+    ]
+  },
+  {
+    "id": "mcdonalds-chicken-mcnuggets-96",
+    "name": "Chicken McNuggets, 6 pieces",
+    "brand": "McDonald's",
+    "category": "Fast Food",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(142, 67, 55, 0.94)",
+    "description": "Breaded chicken nuggets served without sauce.",
+    "defaultServing": {
+      "amount": 96,
+      "unit": "g",
+      "label": "6 pieces (96 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 296,
+      "sugar_g": 0.3,
+      "caffeine_mg": 0,
+      "protein_g": 15,
+      "carbs_g": 18,
+      "fat_g": 19
+    },
+    "alternatives": [
+      "grilled-chicken-breast-150"
+    ]
+  },
+  {
+    "id": "pepperoni-pizza-107",
+    "name": "Pepperoni Pizza",
+    "brand": "Generic",
+    "category": "Fast Food",
+    "modes": [
+      "calories",
+      "sugar"
+    ],
+    "isTea": false,
+    "isHealthyChoice": false,
+    "vesselType": "plate",
+    "paletteColor": "rgba(142, 67, 55, 0.94)",
+    "description": "Pizza slice topped with tomato sauce, cheese, and pepperoni.",
+    "defaultServing": {
+      "amount": 107,
+      "unit": "g",
+      "label": "1 slice (107 g)"
+    },
+    "density": {
+      "gramsPerTeaspoon": 5,
+      "gramsPerTablespoon": 15
+    },
+    "per100": {
+      "kcal": 290,
+      "sugar_g": 3.6,
+      "caffeine_mg": 0,
+      "protein_g": 12,
+      "carbs_g": 32,
+      "fat_g": 12
+    },
+    "alternatives": [
+      "grilled-chicken-wrap-250"
+    ]
   }
 ]

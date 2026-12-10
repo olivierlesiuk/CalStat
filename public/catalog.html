@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Catalog | CalStat</title>
+    <meta name="description" content="Search foods and drinks, compare serving sizes, and explore nutrition estimates.">
+    <link rel="icon" type="image/svg+xml" href="assets/avocado-with-a-smile-svgrepo-com.svg">
+    <link rel="canonical" href="/catalog.html">
+    <link rel="alternate" hreflang="en" href="/catalog.html">
+    <link rel="alternate" hreflang="pl" href="/pl/catalog.html">
+    <link rel="alternate" hreflang="es" href="/es/catalog.html">
+    <link rel="alternate" hreflang="de" href="/de/catalog.html">
+    <link rel="alternate" hreflang="x-default" href="/catalog.html">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/catalog.css">
     <link rel="stylesheet" href="css/animations.css">
@@ -25,7 +33,7 @@
 
         <form class="catalog-search" role="search">
           <label class="visually-hidden" for="product-search">Search food or drink</label>
-          <input id="product-search" name="q" type="search" placeholder="Search food or drink..." autocomplete="off">
+          <input id="product-search" name="q" type="search" maxlength="100" placeholder="Search food or drink..." autocomplete="off">
           <button type="submit">Search</button>
           <button type="button" id="browse-all">Browse All</button>
         </form>
@@ -48,7 +56,7 @@
         </div>
 
         <div class="product-detail">
-          <div class="visualizer-stage" id="visualizer-stage" aria-label="Product visualizer">
+          <div class="visualizer-stage" id="visualizer-stage" aria-label="Product visualizer" tabindex="-1">
             <p>Product visualizer</p>
             <div class="vessel-placeholder" aria-hidden="true">Mug / Glass / Plate / Bowl</div>
           </div>
@@ -94,6 +102,13 @@
         </div>
       </section>
     </main>
+
+    <dialog id="more-products-dialog" class="more-products-dialog" aria-labelledby="more-products-title" aria-describedby="more-products-count">
+      <button type="button" aria-label="Close product results" data-dialog-close>Close</button>
+      <h2 id="more-products-title" tabindex="-1">More matching products</h2>
+      <p id="more-products-count" class="muted-copy"></p>
+      <ul id="more-product-list" class="product-list" aria-label="Additional matching products"></ul>
+    </dialog>
 
     <footer>
       <p>CalStat - A health awareness project made by Olivier Lesiuk.</p>

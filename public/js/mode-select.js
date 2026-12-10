@@ -1,7 +1,8 @@
 import { getBulletin } from "./data.js";
+import { translate } from "./locale.js";
 
 const dialog = document.querySelector("#metric-bulletin");
-const closeButton = dialog?.querySelector("button[aria-label='Close bulletin']");
+const closeButton = dialog?.querySelector("[data-dialog-close]");
 const title = dialog?.querySelector("#metric-bulletin-title");
 const content = dialog?.querySelector("#metric-bulletin-content");
 let lastTrigger = null;
@@ -12,25 +13,33 @@ async function openBulletin(trigger) {
   }
 
   lastTrigger = trigger;
-  title.textContent = "Information Bulletin";
-  content.textContent = "Loading bulletin...";
+  title.textContent = translate("Information Bulletin");
+  content.textContent = translate("Loading bulletin...");
   dialog.showModal();
   closeButton.focus();
 
-  const bulletin = await getBulletin();
-  if (!dialog.open) {
-    return;
-  }
+  try {
+    const bulletin = await getBulletin();
+    if (!dialog.open) {
+      return;
+    }
 
-  const section = bulletin[trigger.dataset.bulletin];
-  if (!section) {
-    return;
-  }
+    const section = bulletin[trigger.dataset.bulletin];
+    if (!section) {
+      return;
+    }
 
-  title.textContent = section.title;
-  const paragraph = document.createElement("p");
-  paragraph.textContent = section.body;
-  content.replaceChildren(paragraph);
+    title.textContent = section.title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = section.body;
+    content.replaceChildren(paragraph);
+  } catch {
+    if (!dialog.open) return;
+    title.textContent = translate("Information unavailable");
+    const paragraph = document.createElement("p");
+    paragraph.textContent = translate("This information is temporarily unavailable. Please try again later.");
+    content.replaceChildren(paragraph);
+  }
 }
 
 if (dialog && closeButton && title && content) {
@@ -38,8 +47,18 @@ if (dialog && closeButton && title && content) {
     trigger.addEventListener("click", () => openBulletin(trigger));
   });
 
-  closeButton.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => lastTrigger?.focus());
+  function closeBulletin() {
+    if (dialog.open) dialog.close();
+    queueMicrotask(() => lastTrigger?.focus());
+  }
+
+  closeButton.addEventListener("click", closeBulletin);
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    closeBulletin();
+  });
+  dialog.addEventListener("cancel", () => queueMicrotask(() => lastTrigger?.focus()));
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) {
       return;
@@ -51,7 +70,7 @@ if (dialog && closeButton && title && content) {
       || event.clientY < bounds.top
       || event.clientY > bounds.bottom;
     if (outsideDialog) {
-      dialog.close();
+      closeBulletin();
     }
   });
 }

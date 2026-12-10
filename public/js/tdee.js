@@ -1,5 +1,7 @@
 import { getBulletin } from "./data.js";
+import { formatNumber, translate } from "./locale.js";
 import { clearTdeeResetMarker, getTdeeProfile, isTdeeResetPending, setTdeeProfile } from "./storage.js";
+import { calculateTdeeEstimates, selectTdeeEstimate } from "./tdee-math.js";
 
 const form = document.querySelector("#tdee-form");
 const ageInput = document.querySelector("#age");
@@ -11,13 +13,16 @@ const bodyFatSelect = document.querySelector("#body-fat");
 const katchOption = document.querySelector("#katch-option");
 const advancedToggle = document.querySelector("#advanced-equation-toggle");
 const equationOptions = document.querySelector("#equation-options");
+const specificEquationOptions = document.querySelector("#specific-equation-options");
 const goalPanel = document.querySelector("#goal-panel");
 const goalRange = document.querySelector("#goal-adjustment");
 const errorMessage = document.querySelector("#tdee-error");
 const result = document.querySelector("#tdee-result");
+const selectedEquationLabel = document.querySelector("#selected-equation");
 const equationValues = document.querySelector("#equation-values");
 const equationNote = document.querySelector("#equation-note");
 const savedState = document.querySelector("#saved-state");
+let bulletinRequestId = 0;
 
 const macroSplits = {
   balanced: [25, 45, 30],
@@ -27,46 +32,22 @@ const macroSplits = {
 
 let macroSplit = "balanced";
 let estimates = null;
+let lastBulletinTrigger = null;
 
 function rounded(value) {
   return Math.round(value);
-}
-
-function calculateMifflin(sex, weight, height, age) {
-  if (sex === "average") {
-    return (calculateMifflin("male", weight, height, age)
-      + calculateMifflin("female", weight, height, age)) / 2;
-  }
-  const base = 10 * weight + 6.25 * height - 5 * age;
-  return base + (sex === "male" ? 5 : -161);
-}
-
-function calculateHarris(sex, weight, height, age) {
-  if (sex === "average") {
-    return (calculateHarris("male", weight, height, age)
-      + calculateHarris("female", weight, height, age)) / 2;
-  }
-  return sex === "male"
-    ? 88.362 + 13.397 * weight + 4.799 * height - 5.677 * age
-    : 447.593 + 9.247 * weight + 3.098 * height - 4.33 * age;
-}
-
-function calculateKatch(weight, bodyFat) {
-  const leanMassKg = weight * (1 - bodyFat / 100);
-  return 370 + 21.6 * leanMassKg;
 }
 
 function selectedEquation() {
   if (advancedToggle.getAttribute("aria-pressed") !== "true") {
     return "average";
   }
-  return form.querySelector("input[name='equation']:checked")?.value || "average";
+  const selected = form.querySelector("input[name='equation']:checked")?.value;
+  return ["average", "mifflin", "harris", "katch"].includes(selected) ? selected : "average";
 }
 
 function availableEstimateAverage() {
-  const values = [estimates.mifflin, estimates.harris, estimates.katch]
-    .filter((value) => Number.isFinite(value));
-  return rounded(values.reduce((sum, value) => sum + value, 0) / values.length);
+  return selectTdeeEstimate(estimates, "average");
 }
 
 function readNumbers() {
@@ -79,7 +60,7 @@ function readNumbers() {
 
 function validateInputs() {
   const { age, weight, height, bodyFat } = readNumbers();
-  if (!Number.isFinite(age) || age < 18) {
+  if (!Number.isInteger(age) || age < 18 || age > 120) {
     return "You must be 18 or older to calculate a TDEE estimate.";
   }
   if (!Number.isFinite(weight) || weight < 25 || weight > 300) {
@@ -91,20 +72,28 @@ function validateInputs() {
   if (bodyFat !== null && (bodyFat < 5 || bodyFat > 50 || bodyFat % 5 !== 0)) {
     return "Choose a body-fat estimate in 5-percentage-point increments.";
   }
+  if (!["male", "female", "average"].includes(sexSelect.value)) {
+    return "Choose a valid equation option.";
+  }
+  if (![1.2, 1.375, 1.55, 1.725, 1.9].includes(Number(activitySelect.value))) {
+    return "Choose a valid weekly activity estimate.";
+  }
   return null;
 }
 
 function calculate() {
   const issue = validateInputs();
   if (issue) {
-    errorMessage.textContent = issue;
+    errorMessage.textContent = translate(issue);
     errorMessage.hidden = false;
     estimates = null;
-    result.textContent = "Your TDEE is: — kcal/day";
+    result.textContent = translate("Your TDEE is: — kcal/day");
     equationValues.replaceChildren();
-    savedState.textContent = "No estimate saved yet.";
+    savedState.textContent = translate("No estimate saved yet.");
     advancedToggle.disabled = true;
-    equationOptions.hidden = true;
+    equationOptions.disabled = true;
+    specificEquationOptions.hidden = true;
+    form.querySelector("input[value='average']").checked = true;
     advancedToggle.setAttribute("aria-expanded", "false");
     advancedToggle.setAttribute("aria-pressed", "false");
     goalPanel.classList.add("is-disabled");
@@ -119,19 +108,22 @@ function calculate() {
   const { age, weight, height, bodyFat } = readNumbers();
   const sex = sexSelect.value;
   const activity = Number(activitySelect.value);
-  estimates = {
-    mifflin: Math.round(calculateMifflin(sex, weight, height, age) * activity),
-    harris: Math.round(calculateHarris(sex, weight, height, age) * activity),
-    katch: bodyFat === null ? null : Math.round(calculateKatch(weight, bodyFat) * activity)
-  };
+  estimates = calculateTdeeEstimates({
+    age,
+    weightKg: weight,
+    heightCm: height,
+    sex,
+    activity,
+    bodyFat
+  });
 
   const available = estimates.katch !== null;
   if (!available && selectedEquation() === "katch") {
     form.querySelector("input[value='average']").checked = true;
   }
   renderResults();
+  equationOptions.disabled = false;
   advancedToggle.disabled = false;
-  advancedToggle.setAttribute("aria-pressed", String(!equationOptions.hidden));
   goalPanel.classList.remove("is-disabled");
   goalRange.disabled = false;
   goalRange.setAttribute("aria-disabled", "false");
@@ -156,8 +148,8 @@ function renderEquationValues() {
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
-    term.textContent = label;
-    detail.textContent = `${rounded(value).toLocaleString()} kcal/day`;
+    term.textContent = translate(label);
+    detail.textContent = `${formatNumber(rounded(value))} kcal/day`;
     row.append(term, detail);
     equationValues.append(row);
   }
@@ -175,17 +167,36 @@ function macroGrams(calories) {
 function renderResults() {
   if (!estimates) return;
   const equation = selectedEquation();
+  const equationNames = {
+    average: "Average of available formulas",
+    mifflin: "Mifflin-St Jeor",
+    harris: "Revised Harris-Benedict",
+    katch: "Katch-McArdle"
+  };
   const tdee = equation === "average"
     ? availableEstimateAverage()
-    : (estimates[equation] ?? estimates.mifflin);
-  result.textContent = `Your TDEE is: ${rounded(tdee).toLocaleString()} kcal/day`;
+    : (selectTdeeEstimate(estimates, equation) ?? estimates.mifflin);
+  const minimumAdjustment = Math.max(-750, Math.ceil((50 - tdee) / 50) * 50);
+  goalRange.min = String(minimumAdjustment);
+  if (Number(goalRange.value) < minimumAdjustment) {
+    goalRange.value = String(minimumAdjustment);
+  }
+  result.textContent = translate("Your TDEE is: {value} kcal/day", {
+    value: formatNumber(rounded(tdee))
+  });
+  selectedEquationLabel.textContent = translate("Chosen formula: {name}", {
+    name: translate(equationNames[equation])
+  });
 
   renderEquationValues();
   const adjustment = Number(goalRange.value);
   const goal = tdee + adjustment;
   const goalOutput = document.querySelector("#goal-output");
-  if (adjustment === 0) goalOutput.textContent = "Maintenance (0 kcal/day)";
-  else goalOutput.textContent = `${adjustment < 0 ? "Loss target" : "Bulking target"} (${adjustment > 0 ? "+" : ""}${adjustment} kcal/day)`;
+  if (adjustment === 0) goalOutput.textContent = translate("Maintenance (0 kcal/day)");
+  else goalOutput.textContent = translate(
+    adjustment < 0 ? "Loss target ({adjustment} kcal/day)" : "Bulking target ({adjustment} kcal/day)",
+    { adjustment: `${adjustment > 0 ? "+" : ""}${adjustment}` }
+  );
 
   const percentages = macroSplits[macroSplit];
   const maintenance = macroGrams(tdee);
@@ -194,14 +205,27 @@ function renderResults() {
   container.replaceChildren();
 
   const heading = document.createElement("p");
-  heading.textContent = `${percentages[0]}% protein / ${percentages[1]}% carbohydrate / ${percentages[2]}% fat`;
+  heading.textContent = translate("{protein}% protein / {carbohydrate}% carbohydrate / {fat}% fat", {
+    protein: percentages[0],
+    carbohydrate: percentages[1],
+    fat: percentages[2]
+  });
   const maintenanceLine = document.createElement("p");
-  maintenanceLine.textContent = `Maintenance: P ${maintenance.protein.toFixed(0)} g · C ${maintenance.carbs.toFixed(0)} g · F ${maintenance.fat.toFixed(0)} g`;
+  maintenanceLine.textContent = translate("Maintenance: P {protein} g · C {carbs} g · F {fat} g", {
+    protein: formatNumber(Math.round(maintenance.protein)),
+    carbs: formatNumber(Math.round(maintenance.carbs)),
+    fat: formatNumber(Math.round(maintenance.fat))
+  });
   const goalLine = document.createElement("p");
-  goalLine.textContent = `Selected goal (${goal.toFixed(0)} kcal): P ${selectedGoal.protein.toFixed(0)} g · C ${selectedGoal.carbs.toFixed(0)} g · F ${selectedGoal.fat.toFixed(0)} g`;
+  goalLine.textContent = translate("Selected goal ({goal} kcal): P {protein} g · C {carbs} g · F {fat} g", {
+    goal: formatNumber(Math.round(goal)),
+    protein: formatNumber(Math.round(selectedGoal.protein)),
+    carbs: formatNumber(Math.round(selectedGoal.carbs)),
+    fat: formatNumber(Math.round(selectedGoal.fat))
+  });
   container.append(heading, maintenanceLine, goalLine);
 
-  equationNote.textContent = "The selected estimate is adjusted by a weekly activity multiplier. TDEE is an estimate, not a fixed requirement.";
+  equationNote.textContent = translate("The selected estimate is adjusted by a weekly activity multiplier. TDEE is an estimate, not a fixed requirement.");
 
   // Goal controls remain visible; disabled state is the only unavailable condition.
 }
@@ -212,7 +236,7 @@ function saveProfile() {
   const selected = selectedEquation();
   const tdee = selected === "average"
     ? availableEstimateAverage()
-    : (estimates[selected] ?? estimates.mifflin);
+    : (selectTdeeEstimate(estimates, selected) ?? estimates.mifflin);
   const profile = {
     age: Number(ageInput.value),
     weightKg: Number(weightInput.value),
@@ -228,8 +252,8 @@ function saveProfile() {
   };
   const saved = setTdeeProfile(profile);
   savedState.textContent = saved
-    ? `Saved estimate: ${rounded(tdee).toLocaleString()} kcal/day`
-    : "The estimate could not be saved in this browser.";
+    ? translate("Saved estimate: {value} kcal/day", { value: formatNumber(rounded(tdee)) })
+    : translate("The estimate could not be saved in this browser.");
   return saved;
 }
 
@@ -244,13 +268,14 @@ function restoreProfile() {
   bodyFatSelect.value = profile.bodyFat === null ? "" : String(profile.bodyFat);
   goalRange.value = String(profile.goalAdjustment);
   macroSplit = profile.macroSplit;
+  const advancedEnabled = profile.advancedEnabled ?? profile.equation !== "average";
   const equation = form.querySelector(`input[name='equation'][value='${profile.equation}']`);
-  if (equation) equation.checked = true;
   const averageRadio = form.querySelector("input[name='equation'][value='average']");
-  if (averageRadio) averageRadio.checked = true;
-  advancedToggle.setAttribute("aria-pressed", "false");
-  advancedToggle.setAttribute("aria-expanded", "false");
-  equationOptions.hidden = true;
+  if (equation && advancedEnabled) equation.checked = true;
+  else if (averageRadio) averageRadio.checked = true;
+  advancedToggle.setAttribute("aria-pressed", String(advancedEnabled));
+  advancedToggle.setAttribute("aria-expanded", String(advancedEnabled));
+  specificEquationOptions.hidden = !advancedEnabled;
   updateBodyFatOption();
   document.querySelectorAll("[data-macro]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.macro === macroSplit));
@@ -264,15 +289,18 @@ function updateBodyFatOption() {
   const description = document.querySelector("#body-fat-description");
   if (available) {
     const value = Number(bodyFatSelect.value);
-    description.textContent = `About ${value}% is a broad visual estimate for some adults. Appearance varies with sex, age, genetics, muscle, and fat distribution; it is not a diagnosis.`;
+    description.textContent = translate("About {value}% is a broad visual estimate for some adults. Appearance varies with sex, age, genetics, muscle, and fat distribution; it is not a diagnosis.", { value });
   } else {
-    description.textContent = "Appearance varies with age, sex, genetics, and fat distribution. This is an estimate, not a diagnosis.";
+    description.textContent = translate("Appearance varies with age, sex, genetics, and fat distribution. This is an estimate, not a diagnosis.");
   }
 }
 
 advancedToggle.addEventListener("click", () => {
-  const opening = equationOptions.hidden;
-  equationOptions.hidden = !opening;
+  const opening = specificEquationOptions.hidden;
+  specificEquationOptions.hidden = !opening;
+  if (!opening) {
+    form.querySelector("input[value='average']").checked = true;
+  }
   advancedToggle.setAttribute("aria-expanded", String(opening));
   advancedToggle.setAttribute("aria-pressed", String(opening));
   renderResults();
@@ -312,27 +340,55 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") saveProfile();
 });
 
-async function openBulletin(section) {
+async function openBulletin(section, trigger) {
   const dialog = document.querySelector("#tdee-bulletin");
   const title = document.querySelector("#tdee-bulletin-title");
   const content = document.querySelector("#tdee-bulletin-content");
-  content.textContent = "Loading bulletin...";
+  const requestId = ++bulletinRequestId;
+  lastBulletinTrigger = trigger;
+  content.textContent = translate("Loading bulletin...");
   dialog.showModal();
-  const bulletin = await getBulletin();
-  if (!dialog.open) return;
-  title.textContent = bulletin[section].title;
-  const paragraph = document.createElement("p");
-  paragraph.textContent = bulletin[section].body;
-  content.replaceChildren(paragraph);
+  dialog.querySelector("[data-dialog-close]").focus();
+  try {
+    const bulletin = await getBulletin();
+    if (!dialog.open || requestId !== bulletinRequestId) return;
+    title.textContent = bulletin[section].title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = bulletin[section].body;
+    content.replaceChildren(paragraph);
+  } catch {
+    if (!dialog.open || requestId !== bulletinRequestId) return;
+    title.textContent = translate("Information unavailable");
+    const paragraph = document.createElement("p");
+    paragraph.textContent = translate("This information is temporarily unavailable. Please try again later.");
+    content.replaceChildren(paragraph);
+  }
 }
 
 const dialog = document.querySelector("#tdee-bulletin");
-const closeButton = dialog.querySelector("button[aria-label='Close bulletin']");
-document.querySelector("#open-tdee-bulletin").addEventListener("click", () => openBulletin("tdee"));
-document.querySelector("#open-bodyfat-bulletin").addEventListener("click", () => openBulletin("bodyFat"));
-closeButton.addEventListener("click", () => dialog.close());
+const closeButton = dialog.querySelector("[data-dialog-close]");
+document.querySelector("#open-tdee-bulletin").addEventListener("click", (event) => openBulletin("tdee", event.currentTarget));
+document.querySelector("#open-bodyfat-bulletin").addEventListener("click", (event) => openBulletin("bodyFat", event.currentTarget));
+function closeBulletin() {
+  if (dialog.open) dialog.close();
+  queueMicrotask(() => lastBulletinTrigger?.focus());
+}
+
+closeButton.addEventListener("click", closeBulletin);
+dialog.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  event.preventDefault();
+  closeBulletin();
+});
+dialog.addEventListener("cancel", () => queueMicrotask(() => lastBulletinTrigger?.focus()));
 dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  const insideDialog = event.clientX >= bounds.left
+    && event.clientX <= bounds.right
+    && event.clientY >= bounds.top
+    && event.clientY <= bounds.bottom;
+  if (!insideDialog) closeBulletin();
 });
 
 document.querySelectorAll("input[name='equation']").forEach((radio) => {
@@ -345,7 +401,8 @@ document.querySelectorAll("input[name='equation']").forEach((radio) => {
 updateBodyFatOption();
 advancedToggle.setAttribute("aria-expanded", "false");
 advancedToggle.setAttribute("aria-pressed", "false");
-equationOptions.hidden = true;
+equationOptions.disabled = true;
+specificEquationOptions.hidden = true;
 if (equationValues) equationValues.hidden = true;
 advancedToggle.setAttribute("aria-expanded", "false");
 

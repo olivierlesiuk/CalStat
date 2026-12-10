@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <base href="/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kennzahlen entdecken | CalStat</title>
+    <meta name="description" content="Wähle einen Nährwert, um Speisen und Getränke zu erkunden.">
+    <link rel="icon" type="image/svg+xml" href="assets/avocado-with-a-smile-svgrepo-com.svg">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="canonical" href="/de/mode.html">
+    <link rel="alternate" hreflang="en" href="/mode.html">
+    <link rel="alternate" hreflang="pl" href="/pl/mode.html">
+    <link rel="alternate" hreflang="es" href="/es/mode.html">
+    <link rel="alternate" hreflang="de" href="/de/mode.html">
+    <link rel="alternate" hreflang="x-default" href="/mode.html">
+  </head>
+  <body>
+    <header>
+      <div data-site-nav></div>
+    </header>
+
+    <main>
+      <h1>Choose a metric to explore</h1>
+      <section class="metric-grid" aria-label="Nutrition metrics">
+        <article class="metric-card">
+          <a class="metric-card-link" href="catalog.html?mode=calories">
+            <h2>Calories</h2>
+            <p>Energy intake and daily balance</p>
+          </a>
+          <button class="more-info" type="button" data-bulletin="calories">
+            More info
+          </button>
+        </article>
+
+        <article class="metric-card">
+          <a class="metric-card-link" href="catalog.html?mode=sugar">
+            <h2>Sugar</h2>
+            <p>Added versus natural sugars</p>
+          </a>
+          <button class="more-info" type="button" data-bulletin="sugar">
+            More info
+          </button>
+        </article>
+
+        <article class="metric-card">
+          <a class="metric-card-link" href="catalog.html?mode=caffeine">
+            <h2>Caffeine / Theine</h2>
+            <p>Dose effects and daily limits</p>
+          </a>
+          <button class="more-info" type="button" data-bulletin="caffeine">
+            More info
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="metric-bulletin" aria-labelledby="metric-bulletin-title">
+      <button type="button" aria-label="Close bulletin" data-dialog-close>Close</button>
+      <h2 id="metric-bulletin-title"></h2>
+      <div id="metric-bulletin-content" aria-live="polite"></div>
+    </dialog>
+
+    <footer>
+      <p>CalStat - A health awareness project made by Olivier Lesiuk.</p>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/mode-select.js"></script>
+  </body>
+</html>

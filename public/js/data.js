@@ -1,7 +1,11 @@
+import { translateBulletin } from "./locale.js";
+
 const PRODUCT_URL = "./assets/data/products.json";
 const BULLETIN_URL = "./assets/data/bulletin.json";
 const VALID_MODES = ["calories", "sugar", "caffeine"];
 const VALID_VESSELS = ["mug", "glass", "plate", "bowl"];
+const MACRO_FIELDS = ["protein_g", "carbs_g", "fat_g"];
+const NUTRIENT_FIELDS = ["kcal", "sugar_g", "caffeine_mg", ...MACRO_FIELDS];
 const REQUIRED_PRODUCT_FIELDS = [
   "id",
   "name",
@@ -18,7 +22,6 @@ const REQUIRED_PRODUCT_FIELDS = [
   "per100",
   "alternatives"
 ];
-const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg"];
 const MISSING_VALUE = "Uh, oh! This information is missing.";
 const REQUIRED_CATEGORIES = [
   "Coffees",
@@ -44,12 +47,30 @@ function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function hasExactKeys(value, expectedKeys) {
+  if (!isRecord(value)) {
+    return false;
+  }
+  const keys = Object.keys(value);
+  return keys.length === expectedKeys.length
+    && expectedKeys.every((key) => Object.hasOwn(value, key));
+}
+
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
 function isFiniteNumber(value) {
   return typeof value === "number" && Number.isFinite(value);
+}
+
+function isValidPaletteColor(value) {
+  const match = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(0|1|0?\.\d+))?\s*\)$/);
+  if (!match || value.startsWith("rgba") !== (match[4] !== undefined)) {
+    return false;
+  }
+  return match.slice(1, 4).every((channel) => Number(channel) <= 255)
+    && (match[4] === undefined || Number(match[4]) <= 1);
 }
 
 function createDataError(resource, message, cause) {
@@ -85,16 +106,16 @@ async function fetchJson(url, resource) {
 }
 
 function isValidProduct(product) {
-  if (!isRecord(product)) {
-    return false;
-  }
-
-  if (REQUIRED_PRODUCT_FIELDS.some((field) => !(field in product))) {
+  if (!hasExactKeys(product, REQUIRED_PRODUCT_FIELDS)) {
     return false;
   }
 
   if (!["id", "name", "brand", "category", "paletteColor", "description"]
     .every((field) => isNonEmptyString(product[field]))) {
+    return false;
+  }
+  if (!REQUIRED_CATEGORIES.includes(product.category)
+    || !isValidPaletteColor(product.paletteColor)) {
     return false;
   }
 
@@ -104,33 +125,34 @@ function isValidProduct(product) {
 
   if (!VALID_VESSELS.includes(product.vesselType)
     || !Array.isArray(product.modes)
+    || product.modes.length === 0
+    || new Set(product.modes).size !== product.modes.length
     || product.modes.some((mode) => !VALID_MODES.includes(mode))) {
     return false;
   }
 
-  if (!isRecord(product.defaultServing)
+  if (!hasExactKeys(product.defaultServing, ["amount", "unit", "label"])
     || !isFiniteNumber(product.defaultServing.amount)
-    || !isNonEmptyString(product.defaultServing.unit)
+    || product.defaultServing.amount < 0
+    || product.defaultServing.amount > 1000
+    || !["g", "ml"].includes(product.defaultServing.unit)
     || !isNonEmptyString(product.defaultServing.label)) {
     return false;
   }
 
-  if (!isRecord(product.density)
+  if (!hasExactKeys(product.density, ["gramsPerTeaspoon", "gramsPerTablespoon"])
     || !isFiniteNumber(product.density.gramsPerTeaspoon)
-    || !isFiniteNumber(product.density.gramsPerTablespoon)) {
+    || product.density.gramsPerTeaspoon <= 0
+    || !isFiniteNumber(product.density.gramsPerTablespoon)
+    || product.density.gramsPerTablespoon <= 0) {
     return false;
   }
 
-  if (!isRecord(product.per100)
-    || ["kcal", "sugar_g", "caffeine_mg"].some((field) => {
-      const value = product.per100[field];
-      return value !== undefined && value !== null && !isFiniteNumber(value);
-    })
-    || ["protein_g", "carbs_g", "fat_g"].some((field) => {
-      const value = product.per100[field];
-      return value !== undefined && value !== null
-        && (!isFiniteNumber(value) || value < 0);
-    })) {
+  if (!hasExactKeys(product.per100, NUTRIENT_FIELDS)
+    || NUTRIENT_FIELDS.some((field) => !isFiniteNumber(product.per100[field])
+      || product.per100[field] < 0)
+    || MACRO_FIELDS.reduce((total, field) => total + product.per100[field], 0) > 100.01
+    || product.per100.sugar_g > product.per100.carbs_g + 0.01) {
     return false;
   }
 
@@ -139,101 +161,41 @@ function isValidProduct(product) {
 }
 
 function isValidProducts(products) {
-  return Array.isArray(products) && products.length > 0 && products.every(isValidProduct);
+  return Array.isArray(products) && products.length >= 100 && products.every(isValidProduct);
 }
 
 function isValidBulletin(bulletin) {
   const sections = ["general", "calories", "sugar", "caffeine", "tdee", "bodyFat"];
-  return isRecord(bulletin) && sections.every((section) =>
-    isRecord(bulletin[section])
+  return hasExactKeys(bulletin, sections) && sections.every((section) =>
+    hasExactKeys(bulletin[section], ["title", "body"])
     && isNonEmptyString(bulletin[section].title)
     && isNonEmptyString(bulletin[section].body)
   );
 }
 
-function createFallbackBulletin() {
-  return {
-    general: {
-      title: "Understanding nutrition information",
-      body: "Use serving sizes and visual comparisons as educational estimates. Individual needs vary."
-    },
-    calories: {
-      title: "Calories and energy",
-      body: "Calories measure energy in food and drink. Energy needs vary from person to person."
-    },
-    sugar: {
-      title: "Understanding sugar",
-      body: "Consider added sugar in the context of an overall eating pattern; naturally occurring sugars are not the same as added sugars."
-    },
-    caffeine: {
-      title: "Caffeine and alertness",
-      body: "Caffeine can affect alertness and sleep. Sensitivity and appropriate limits vary between people."
-    },
-    tdee: {
-      title: "Understanding estimated TDEE",
-      body: "TDEE estimates combine a resting-energy formula with an activity multiplier. Estimates vary and are not medical prescriptions."
-    },
-    bodyFat: {
-      title: "About body-fat estimates",
-      body: "Body-fat estimates vary with age, sex, genetics, and fat distribution. They are educational estimates, not diagnoses."
-    }
-  };
-}
-
-function addMissingMacros(product) {
-  const macros = product.per100;
-  const kcal = isFiniteNumber(macros.kcal) ? macros.kcal : 0;
-  const sugar = isFiniteNumber(macros.sugar_g) ? macros.sugar_g : 0;
-  let protein = 0;
-  let carbs = sugar;
-  let fat = 0;
-
-  if (["Meats", "Coffees", "Teas", "Dishes"].includes(product.category)) {
-    protein = product.category === "Meats" ? 20 : product.category === "Dishes" ? 8 : 0.5;
-  }
-  if (product.category === "Oils & Condiments") {
-    fat = kcal / 9;
-    carbs = 0;
-  }
-  if (["Fruits", "Vegetables", "Soft Drinks", "Juices", "Energy Drinks", "Popular Drink Brands", "Candy", "Pastries"].includes(product.category)) {
-    protein = ["Vegetables", "Pastries", "Candy"].includes(product.category) ? 2 : 0;
-  }
-
-  return {
-    ...product,
-    per100: {
-      ...macros,
-      protein_g: isFiniteNumber(macros.protein_g) ? macros.protein_g : protein,
-      carbs_g: isFiniteNumber(macros.carbs_g) ? macros.carbs_g : carbs,
-      fat_g: isFiniteNumber(macros.fat_g) ? macros.fat_g : fat
-    }
-  };
-}
-
 export async function getProducts() {
   const products = await fetchJson(PRODUCT_URL, "Product catalog");
-  const normalized = products.map((product) => addMissingMacros(product));
-  if (!isValidProducts(normalized)) {
+  if (!isValidProducts(products)) {
     throw createDataError("Product catalog", "data did not match the product contract");
   }
-  return normalized;
+  validateCatalogIntegrity(products);
+  return products;
 }
 
 export async function getProductById(id) {
+  if (!isNonEmptyString(id)) {
+    throw createDataError("Product lookup", "id must be a non-empty string");
+  }
   const products = await getProducts();
   return products.find((product) => product.id === id) ?? null;
 }
 
 export async function getBulletin() {
-  try {
-    const bulletin = await fetchJson(BULLETIN_URL, "Information bulletin");
-    if (!isValidBulletin(bulletin)) {
-      throw createDataError("Information bulletin", "data did not match the bulletin contract");
-    }
-    return bulletin;
-  } catch {
-    return createFallbackBulletin();
+  const bulletin = await fetchJson(BULLETIN_URL, "Information bulletin");
+  if (!isValidBulletin(bulletin)) {
+    throw createDataError("Information bulletin", "data did not match the bulletin contract");
   }
+  return translateBulletin(bulletin);
 }
 
 export function formatMetricValue(value) {
@@ -286,12 +248,17 @@ export function validateCatalogIntegrity(products) {
       issues.push(`${product.id} has implausible spoon density values`);
     }
 
-    METRIC_FIELDS.forEach((field) => {
+    NUTRIENT_FIELDS.forEach((field) => {
       const value = product.per100[field];
       if (!isFiniteNumber(value) || value < 0) {
         issues.push(`${product.id} has an invalid ${field} value`);
       }
     });
+
+    if (new Set(product.alternatives).size !== product.alternatives.length
+      || product.alternatives.includes(product.id)) {
+      issues.push(`${product.id} has duplicate or self-referencing alternatives`);
+    }
   });
 
   const healthyProducts = products.filter((product) => product.isHealthyChoice);
