@@ -35,6 +35,11 @@
         </div>
       </section>
 
+      <aside class="catalog-tdee-callout" aria-label="Personal calorie estimate">
+        <p id="catalog-tdee-status">Create an adult TDEE estimate to compare calories with your own daily target.</p>
+        <a href="tdee.html">Estimate your needs</a>
+      </aside>
+
       <section class="catalog-workspace" aria-label="Selected product">
         <div class="product-results" aria-live="polite">
           <ul id="product-list" class="product-list">
@@ -46,6 +51,9 @@
           <div class="visualizer-stage" id="visualizer-stage" aria-label="Product visualizer">
             <p>Product visualizer</p>
             <div class="vessel-placeholder" aria-hidden="true">Mug / Glass / Plate / Bowl</div>
+          </div>
+          <div class="visualizer-controls">
+            <button type="button" id="replay-visualizer" disabled>Replay</button>
           </div>
 
           <section class="serving-panel" aria-labelledby="serving-heading">
@@ -71,6 +79,10 @@
           <section class="impact-panel" aria-labelledby="impact-heading">
             <h2 id="impact-heading">Impact</h2>
             <p id="impact-value">Choose a product to see its nutrition impact.</p>
+            <button type="button" id="theine-info" aria-expanded="false" aria-controls="theine-popover" hidden>About theine</button>
+            <div id="theine-popover" class="theine-popover" role="note" hidden>
+              <p>Caffeine and theine are the same molecule. Tea also contains L-theanine and polyphenols; these are separate compounds and do not change the caffeine amount shown here.</p>
+            </div>
           </section>
 
           <section class="swap-panel" aria-labelledby="swap-heading">

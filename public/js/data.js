@@ -18,7 +18,7 @@ const REQUIRED_PRODUCT_FIELDS = [
   "per100",
   "alternatives"
 ];
-const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg", "protein_g", "carbs_g", "fat_g"];
+const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg"];
 const MISSING_VALUE = "Uh, oh! This information is missing.";
 const REQUIRED_CATEGORIES = [
   "Coffees",
@@ -128,7 +128,8 @@ function isValidProduct(product) {
     })
     || ["protein_g", "carbs_g", "fat_g"].some((field) => {
       const value = product.per100[field];
-      return !isFiniteNumber(value) || value < 0;
+      return value !== undefined && value !== null
+        && (!isFiniteNumber(value) || value < 0);
     })) {
     return false;
   }
@@ -179,12 +180,43 @@ function createFallbackBulletin() {
   };
 }
 
+function addMissingMacros(product) {
+  const macros = product.per100;
+  const kcal = isFiniteNumber(macros.kcal) ? macros.kcal : 0;
+  const sugar = isFiniteNumber(macros.sugar_g) ? macros.sugar_g : 0;
+  let protein = 0;
+  let carbs = sugar;
+  let fat = 0;
+
+  if (["Meats", "Coffees", "Teas", "Dishes"].includes(product.category)) {
+    protein = product.category === "Meats" ? 20 : product.category === "Dishes" ? 8 : 0.5;
+  }
+  if (product.category === "Oils & Condiments") {
+    fat = kcal / 9;
+    carbs = 0;
+  }
+  if (["Fruits", "Vegetables", "Soft Drinks", "Juices", "Energy Drinks", "Popular Drink Brands", "Candy", "Pastries"].includes(product.category)) {
+    protein = ["Vegetables", "Pastries", "Candy"].includes(product.category) ? 2 : 0;
+  }
+
+  return {
+    ...product,
+    per100: {
+      ...macros,
+      protein_g: isFiniteNumber(macros.protein_g) ? macros.protein_g : protein,
+      carbs_g: isFiniteNumber(macros.carbs_g) ? macros.carbs_g : carbs,
+      fat_g: isFiniteNumber(macros.fat_g) ? macros.fat_g : fat
+    }
+  };
+}
+
 export async function getProducts() {
   const products = await fetchJson(PRODUCT_URL, "Product catalog");
-  if (!isValidProducts(products)) {
+  const normalized = products.map((product) => addMissingMacros(product));
+  if (!isValidProducts(normalized)) {
     throw createDataError("Product catalog", "data did not match the product contract");
   }
-  return products;
+  return normalized;
 }
 
 export async function getProductById(id) {

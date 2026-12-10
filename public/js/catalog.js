@@ -1,5 +1,6 @@
 import { renderVisualizer } from "./visualizer.js";
 import { getProducts } from "./data.js";
+import { getTdeeProfile } from "./storage.js";
 const VALID_MODES = ["calories", "sugar", "caffeine"];
 const UNIT_FACTORS = { ml: 1, "fl-oz": 29.5735, cups: 240, g: 1, oz: 28.3495 };
 const productList = document.querySelector("#product-list");
@@ -8,6 +9,9 @@ const searchInput = document.querySelector("#product-search");
 const categoryFilters = document.querySelector("#category-filters");
 const browseAllButton = document.querySelector("#browse-all");
 const metricButtons = [...document.querySelectorAll("[data-mode]")];
+const replayButton = document.querySelector("#replay-visualizer");
+const theineInfoButton = document.querySelector("#theine-info");
+const theinePopover = document.querySelector("#theine-popover");
 let products = [];
 let activeCategory = "all";
 let activeProductId = null;
@@ -133,6 +137,7 @@ function renderProducts() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "product-option";
+    button.dataset.productId = product.id;
     button.setAttribute("aria-pressed", String(product.id === activeProductId));
     const name = document.createElement("span");
     name.className = "product-option-name";
@@ -177,9 +182,16 @@ function clampAmount(value) {
   const rounded = Math.round(Math.max(0, Math.min(value, maximum)) * 100) / 100;
   return rounded;
 }
+function closeTheinePopover(returnFocus = false) {
+  theinePopover.hidden = true;
+  theineInfoButton.setAttribute("aria-expanded", "false");
+  if (returnFocus && !theineInfoButton.hidden) theineInfoButton.focus();
+}
 function updateImpact() {
   const baseAmount = servingAmount() * servingFactor(servingUnit);
   const mode = new URLSearchParams(window.location.search).get("mode") || "calories";
+  theineInfoButton.hidden = !(activeProduct?.isTea && mode === "caffeine");
+  if (theineInfoButton.hidden) closeTheinePopover();
   const metricField = { calories: "kcal", sugar: "sugar_g", caffeine: "caffeine_mg" }[mode];
   const value = activeProduct.per100[metricField];
   const impact = document.querySelector("#impact-value");
@@ -191,16 +203,37 @@ function updateImpact() {
   if (mode === "sugar") {
     impact.textContent = `${(total / 4).toFixed(1)} sugar cubes (${total.toFixed(1)} g)`;
   } else if (mode === "calories") {
-    impact.textContent = `${total.toFixed(1)} kcal (${(total / 20).toFixed(1)}% of a 2,000 kcal daily reference)`;
+    const profile = getTdeeProfile();
+    const target = profile ? profile.tdee + profile.goalAdjustment : null;
+    if (target && Number.isFinite(target) && target > 0) {
+      const percentage = total / target * 100;
+      impact.textContent = `${total.toFixed(1)} kcal (${percentage.toFixed(1)}% of your ${target.toFixed(0)} kcal/day target)`;
+    } else {
+      impact.textContent = `${total.toFixed(1)} kcal (Create a TDEE estimate to compare it with your daily target)`;
+    }
   } else {
     const note = total === 0 ? "No stimulant effect at this amount."
       : total <= 100 ? "May provide mild alertness and focus."
         : total <= 250 ? "May noticeably increase energy and reaction speed."
           : total <= 400 ? "Approaching the common adult daily reference limit."
             : "Exceeds the common adult daily reference; jitters or sleep disruption may occur.";
-    // TODO (M07 step 3): Add a short tea-specific Theine note here, using plain text.
     const label = activeProduct.isTea ? "Theine" : "Caffeine";
     impact.textContent = `${label}: ${total.toFixed(1)} mg (${(total / 4).toFixed(1)}% of a 400 mg daily reference). ${note}`;
+  }
+
+  const macroBase = baseAmount / 100;
+  const protein = activeProduct.per100.protein_g * macroBase;
+  const carbs = activeProduct.per100.carbs_g * macroBase;
+  const fat = activeProduct.per100.fat_g * macroBase;
+  impact.textContent += ` Protein ${protein.toFixed(1)} g · Carbs ${carbs.toFixed(1)} g · Fat ${fat.toFixed(1)} g per serving.`;
+
+  const callout = document.querySelector("#catalog-tdee-status");
+  const profile = getTdeeProfile();
+  if (profile) {
+    const target = profile.tdee + profile.goalAdjustment;
+    callout.textContent = `Saved target: ${target.toFixed(0)} kcal/day (${profile.equation === "mifflin" ? "Mifflin-St Jeor" : profile.equation === "harris" ? "Harris-Benedict" : "Katch-McArdle"}).`;
+  } else {
+    callout.textContent = "Create an adult TDEE estimate to compare calories with your own daily target.";
   }
 }
 function updateServingControls(amount = servingAmount()) {
@@ -216,9 +249,14 @@ function updateServingControls(amount = servingAmount()) {
     const fillLevel = Math.min(Math.max(baseAmount / 1000, 0), 1);
 
     const liquid = document.querySelector("#visualizer-stage .liquid-fill");
+    const food = document.querySelector("#visualizer-stage .dish-visualizer");
 
     if (liquid) {
         liquid.style.setProperty("--fill-level", String(fillLevel));
+    }
+    if (food) {
+      const foodScale = baseAmount <= 0 ? 0 : 1 + 0.25 * fillLevel;
+      food.style.setProperty("--serving-scale", String(foodScale));
     }
 }
 }
@@ -250,11 +288,18 @@ function updateMetricAvailability(product) {
     setActiveMetric(product.modes.includes("calories") ? "calories" : "sugar");
   }
 }
-function selectProduct(product) {
+function replayVisualizer() {
+  if (!activeProduct) return;
+  const baseAmount = servingAmount() * servingFactor(servingUnit);
+  renderVisualizer(activeProduct, baseAmount, { replay: true });
+}
+function selectProduct(product, focusVisualizer = true) {
   activeProduct = product;
   activeProductId = product.id;
+  replayButton.disabled = false;
+  closeTheinePopover();
   productList.querySelectorAll(".product-option").forEach((option) => {
-    option.setAttribute("aria-pressed", String(option.querySelector(".product-option-name").textContent === product.name));
+    option.setAttribute("aria-pressed", String(option.dataset.productId === product.id));
   });
   const unitSelect = document.querySelector("#serving-unit");
   const options = unitOptions(product);
@@ -271,6 +316,10 @@ function selectProduct(product) {
   const baseAmount = servingAmount() * servingFactor(servingUnit);
   renderVisualizer(product, baseAmount, { replay: true });
   renderSwaps(product);
+  if (focusVisualizer) {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    document.querySelector("#visualizer-stage").scrollIntoView({ behavior, block: "center" });
+  }
 }
 function changeServingUnit(nextUnit) {
   const baseAmount = servingAmount() * servingFactor(servingUnit);
@@ -295,6 +344,15 @@ async function initializeCatalog() {
   });
   searchInput.addEventListener("input", renderProducts);
   browseAllButton.addEventListener("click", resetCatalog);
+  replayButton.addEventListener("click", replayVisualizer);
+  theineInfoButton.addEventListener("click", () => {
+    const opening = theinePopover.hidden;
+    theinePopover.hidden = !opening;
+    theineInfoButton.setAttribute("aria-expanded", String(opening));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !theinePopover.hidden) closeTheinePopover(true);
+  });
   document.querySelector("#serving-amount").addEventListener("input", (event) => {
     if (event.target.value !== "") updateServingControls(Number(event.target.value));
   });
@@ -307,6 +365,6 @@ async function initializeCatalog() {
   metricButtons.forEach((button) => button.addEventListener("click", updateImpact));
   updateCategoryButtons();
   renderProducts();
-  selectProduct(products[0]);
+  selectProduct(products[0], false);
 }
 initializeCatalog();

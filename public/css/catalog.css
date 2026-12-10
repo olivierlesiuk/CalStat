@@ -45,7 +45,9 @@
 .metric-switcher button,
 .category-filters button,
 .catalog-search button,
-.swap-list button {
+.swap-list button,
+.visualizer-controls button,
+#theine-info {
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -161,6 +163,28 @@
   text-align: center;
 }
 
+.visualizer-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.visualizer-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.theine-popover {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-muted);
+  text-align: left;
+}
+
+.theine-popover p {
+  margin: 0;
+}
+
 .visualizer-stage p,
 .serving-panel h2,
 .impact-panel h2,
@@ -201,6 +225,40 @@
   align-items: center;
 }
 
+.catalog-tdee-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.catalog-tdee-callout p {
+  margin: 0;
+}
+
+.catalog-tdee-callout a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.product-macro-summary {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 @media (max-width: 700px) {
   .catalog-workspace {
     grid-template-columns: 1fr;
@@ -226,5 +284,10 @@
 
   .catalog-search input {
     grid-column: 1 / -1;
+  }
+
+  .catalog-tdee-callout {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
