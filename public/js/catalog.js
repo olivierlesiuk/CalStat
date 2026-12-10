@@ -315,7 +315,8 @@ function updateImpact() {
   if (profile) {
     const target = profile.tdee + profile.goalAdjustment;
     const equation = profile.equation === "mifflin" ? "Mifflin-St Jeor"
-      : profile.equation === "harris" ? "Revised Harris-Benedict" : "Katch-McArdle";
+      : profile.equation === "harris" ? "Revised Harris-Benedict"
+        : profile.equation === "katch" ? "Katch-McArdle" : "Average of available formulas";
     callout.textContent = translate("Saved target: {target} kcal/day ({equation}).", {
       target: formatNumber(target, { maximumFractionDigits: 0 }),
       equation: translate(equation)
