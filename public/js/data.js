@@ -18,7 +18,7 @@ const REQUIRED_PRODUCT_FIELDS = [
   "per100",
   "alternatives"
 ];
-const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg"];
+const METRIC_FIELDS = ["kcal", "sugar_g", "caffeine_mg", "protein_g", "carbs_g", "fat_g"];
 const MISSING_VALUE = "Uh, oh! This information is missing.";
 const REQUIRED_CATEGORIES = [
   "Coffees",
@@ -122,9 +122,13 @@ function isValidProduct(product) {
   }
 
   if (!isRecord(product.per100)
-    || METRIC_FIELDS.some((field) => {
+    || ["kcal", "sugar_g", "caffeine_mg"].some((field) => {
       const value = product.per100[field];
       return value !== undefined && value !== null && !isFiniteNumber(value);
+    })
+    || ["protein_g", "carbs_g", "fat_g"].some((field) => {
+      const value = product.per100[field];
+      return !isFiniteNumber(value) || value < 0;
     })) {
     return false;
   }
@@ -138,7 +142,7 @@ function isValidProducts(products) {
 }
 
 function isValidBulletin(bulletin) {
-  const sections = ["general", "calories", "sugar", "caffeine"];
+  const sections = ["general", "calories", "sugar", "caffeine", "tdee", "bodyFat"];
   return isRecord(bulletin) && sections.every((section) =>
     isRecord(bulletin[section])
     && isNonEmptyString(bulletin[section].title)
@@ -163,6 +167,14 @@ function createFallbackBulletin() {
     caffeine: {
       title: "Caffeine and alertness",
       body: "Caffeine can affect alertness and sleep. Sensitivity and appropriate limits vary between people."
+    },
+    tdee: {
+      title: "Understanding estimated TDEE",
+      body: "TDEE estimates combine a resting-energy formula with an activity multiplier. Estimates vary and are not medical prescriptions."
+    },
+    bodyFat: {
+      title: "About body-fat estimates",
+      body: "Body-fat estimates vary with age, sex, genetics, and fat distribution. They are educational estimates, not diagnoses."
     }
   };
 }

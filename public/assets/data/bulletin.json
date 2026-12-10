@@ -14,5 +14,13 @@
   "caffeine": {
     "title": "Caffeine and alertness",
     "body": "In moderate amounts, caffeine can temporarily increase alertness and support attention or exercise performance for some people. Too much may cause jitters, anxiety, a faster heartbeat, or disrupted sleep, and sensitivity varies. Around 400 mg per day is commonly used as an upper reference for most healthy adults, not a target; lower limits may apply during pregnancy or for some health conditions, so follow advice from a qualified health professional."
+  },
+  "tdee": {
+    "title": "Understanding estimated TDEE",
+    "body": "Mifflin-St Jeor estimates resting energy from weight, height, age, and a sex-specific constant. Revised Harris-Benedict uses a different established resting-energy formula. An activity multiplier is applied to estimate total daily energy: 1.2 for little exercise, 1.375 for light activity, 1.55 for moderate activity, 1.725 for high activity, and 1.9 for extra activity. Katch-McArdle estimates resting energy from lean body mass when body fat is supplied. These estimates cannot describe every person's metabolism and are not a prescription."
+  },
+  "bodyFat": {
+    "title": "About body-fat estimates",
+    "body": "Body-fat percentages are broad educational estimates. Appearance varies with sex, age, genetics, hormones, muscle, and fat distribution. A visual option is not a diagnosis or a precise measurement. Katch-McArdle uses estimated lean mass, but a bathroom scale, tape measure, or visual estimate cannot be as precise as clinical testing."
   }
 }

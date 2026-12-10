@@ -48,7 +48,8 @@ function mountNavigation() {
   nav.append(
     createLink("CalStat", "index.html"),
     createLink("Metrics", "mode.html"),
-    createLink("Catalog", "catalog.html")
+    createLink("Catalog", "catalog.html"),
+    createLink("TDEE", "tdee.html")
   );
 
   const themeToggle = createButton("Dark mode", "Toggle dark mode");
