@@ -256,12 +256,6 @@ function restoreProfile() {
     button.setAttribute("aria-pressed", String(button.dataset.macro === macroSplit));
   });
   calculate();
-
-  const averageRadio = form.querySelector("input[name='equation'][value='average']");
-  if (averageRadio) averageRadio.checked = true;
-  advancedToggle.setAttribute("aria-pressed", "false");
-  advancedToggle.setAttribute("aria-expanded", "false");
-  equationOptions.hidden = true;
 }
 
 function updateBodyFatOption() {
