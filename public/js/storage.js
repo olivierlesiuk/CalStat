@@ -84,7 +84,9 @@ export function validateTdeeProfile(profile) {
   if (profile.equation === "katch" && profile.bodyFat === null) {
     return null;
   }
-
+  if (profile.advancedEnabled !== undefined && typeof profile.advancedEnabled !== "boolean") {
+    return null;
+  }
   if (!isFiniteInRange(profile.tdee, 500, 10000)) {
     return null;
   }

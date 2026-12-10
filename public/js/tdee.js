@@ -57,6 +57,9 @@ function calculateKatch(weight, bodyFat) {
 }
 
 function selectedEquation() {
+  if (advancedToggle.getAttribute("aria-pressed") !== "true") {
+    return "average";
+  }
   return form.querySelector("input[name='equation']:checked")?.value || "average";
 }
 
@@ -141,6 +144,11 @@ function calculate() {
 function renderEquationValues() {
   if (!equationValues) return;
   equationValues.replaceChildren();
+  if (advancedToggle.getAttribute("aria-pressed") !== "true") {
+    equationValues.hidden = true;
+    return;
+  }
+  equationValues.hidden = false;
   for (const [name, value] of Object.entries(estimates)) {
     if (value === null) continue;
     const label = name === "mifflin" ? "Mifflin-St Jeor"
@@ -213,6 +221,7 @@ function saveProfile() {
     activity: Number(activitySelect.value),
     bodyFat: bodyFatSelect.value === "" ? null : Number(bodyFatSelect.value),
     equation: selectedEquation(),
+    advancedEnabled: advancedToggle.getAttribute("aria-pressed") === "true",
     goalAdjustment: Number(goalRange.value),
     macroSplit,
     tdee
@@ -237,6 +246,10 @@ function restoreProfile() {
   macroSplit = profile.macroSplit;
   const equation = form.querySelector(`input[name='equation'][value='${profile.equation}']`);
   if (equation) equation.checked = true;
+  const restoreAdvanced = profile.advancedEnabled === true;
+  advancedToggle.setAttribute("aria-pressed", String(restoreAdvanced));
+  advancedToggle.setAttribute("aria-expanded", String(restoreAdvanced));
+  equationOptions.hidden = !restoreAdvanced;
   updateBodyFatOption();
   document.querySelectorAll("[data-macro]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.macro === macroSplit));
@@ -261,6 +274,8 @@ advancedToggle.addEventListener("click", () => {
   equationOptions.hidden = !opening;
   advancedToggle.setAttribute("aria-expanded", String(opening));
   advancedToggle.setAttribute("aria-pressed", String(opening));
+  renderResults();
+  saveProfile();
 });
 
 form.addEventListener("submit", (event) => {
@@ -327,6 +342,12 @@ document.querySelectorAll("input[name='equation']").forEach((radio) => {
 });
 
 updateBodyFatOption();
+advancedToggle.setAttribute("aria-expanded", "false");
+advancedToggle.setAttribute("aria-pressed", "false");
+equationOptions.hidden = true;
+if (equationValues) equationValues.hidden = true;
+advancedToggle.setAttribute("aria-expanded", "false");
+
 if (isTdeeResetPending()) {
   clearTdeeResetMarker();
   estimates = null;
