@@ -16,7 +16,15 @@
   --shadow: 0 18px 56px rgb(38 51 44 / 18%);
   --font-body: "Trebuchet MS", "Avenir Next", sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
-  transition: font-size 180ms ease;
+  --motion-duration-fast: 160ms;
+  --motion-duration-enter: 620ms;
+  --motion-duration-pour: 700ms;
+  --motion-duration-fill: 700ms;
+  --motion-duration-settle: 450ms;
+  --motion-duration-liquid: 250ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-pour: ease-out;
 }
 
 :root[data-theme="dark"] {
@@ -56,7 +64,6 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.5;
-  transition: background-color 180ms ease, color 180ms ease;
 }
 
 body::before {
@@ -69,8 +76,6 @@ body::before {
   background-size: 100% 100%, 100% 100%;
   content: "";
   pointer-events: none;
-  will-change: transform;
-  animation: ambient-paper-drift 52s ease-in-out infinite alternate;
 }
 
 body > * {
@@ -83,12 +88,12 @@ body > * {
   color: var(--ink);
 }
 
-@keyframes ambient-paper-drift {
-  from { transform: translate3d(-0.5%, 0, 0); }
-  to { transform: translate3d(0.5%, 0, 0); }
-}
-
 header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -134,6 +139,17 @@ dialog button {
   border-radius: 4px;
   font: inherit;
   text-decoration: none;
+}
+
+nav a,
+nav button,
+main > button,
+main > p:last-of-type a,
+dialog button,
+.home-actions a,
+.home-actions button {
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard),
+    opacity var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 nav a {
@@ -183,8 +199,12 @@ nav button[aria-label="Toggle dark mode"] {
 }
 
 nav button[aria-label="Toggle dark mode"]::before {
-  content: "◐";
-  font-size: 1.15rem;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  content: "";
 }
 
 main {
@@ -253,7 +273,7 @@ main {
 @media (hover: hover) and (min-width: 421px) {
   .more-info {
     opacity: 0;
-    transition: opacity 140ms ease;
+    transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
   .metric-card:hover .more-info,
@@ -295,27 +315,260 @@ main > button {
   color: var(--ink);
 }
 
+@media (hover: hover) {
+  nav a:hover,
+  nav button:hover,
+  main > button:hover,
+  main > p:last-of-type a:hover,
+  dialog button:hover,
+  .home-actions a:hover,
+  .home-actions button:hover {
+    transform: translateY(-2px);
+  }
+}
+
 :where(a, button, select, dialog):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
+/* Editorial landing hero and its self-contained illustration. */
+.home-page {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 64px);
+  align-items: stretch;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  width: 100%;
+  min-height: min(70vh, 680px);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.home-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 6vw, 76px);
+}
+
+.home-eyebrow {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-copy h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+}
+
+.home-copy > p:not(.home-eyebrow) {
+  max-width: 34rem;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.home-actions a,
+.home-actions button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-actions .home-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.home-art {
+  position: relative;
+  display: grid;
+  min-height: clamp(300px, 44vw, 560px);
+  margin: clamp(16px, 3vw, 36px);
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--jade) 54%, var(--surface)) 0 34%, transparent 35%),
+    linear-gradient(145deg, var(--surface-muted), color-mix(in srgb, var(--sun) 24%, var(--surface)));
+}
+
+.home-art::before,
+.home-art::after {
+  position: absolute;
+  width: 66%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.home-art::after {
+  width: 82%;
+  border-style: dashed;
+  transform: rotate(-24deg);
+}
+
+.home-art img {
+  z-index: 1;
+  width: min(52%, 280px);
+  height: auto;
+  filter: drop-shadow(0 22px 24px rgb(38 51 44 / 20%));
+  transform: rotate(-8deg);
+}
+
+.home-art-note {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 8%;
+  max-width: 190px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 12px 30px rgb(38 51 44 / 12%);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
 dialog {
+  position: fixed;
   width: 92vw;
-  max-width: 760px;
+  max-width: 640px;
   max-height: 90vh;
   max-height: 90dvh;
-  padding: 24px;
+  padding: 0 0 4px;
   overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 22px;
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
 
+dialog[open] {
+  animation: dialog-arrive var(--motion-duration-enter) var(--motion-ease-out) both;
+}
+
+dialog::before {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--jade), var(--sun));
+  content: "";
+}
+
 dialog::backdrop {
   background: rgb(17 22 18 / 64%);
+  backdrop-filter: blur(6px);
+  animation: backdrop-arrive var(--motion-duration-fast) var(--motion-ease-out) both;
+}
+
+dialog h2 {
+  margin: 0;
+  padding: 24px 78px 18px 24px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  line-height: 1.2;
+}
+
+dialog [data-dialog-close] {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 18px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+dialog > :not([data-dialog-close]):not(h2) {
+  margin-right: 24px;
+  margin-left: 24px;
+}
+
+dialog > :last-child {
+  margin-bottom: 24px;
+}
+
+@keyframes dialog-arrive {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.motion-ready .motion-entry.motion-entered {
+  animation: page-arrive var(--motion-duration-enter) var(--motion-ease-out)
+    var(--motion-entry-delay, 0ms) both;
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
 }
 
 dialog button {
@@ -594,6 +847,24 @@ dialog button {
 }
 
 @media (max-width: 700px) {
+  .home-page {
+    padding: 20px 14px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .home-copy {
+    padding: clamp(28px, 8vw, 48px);
+    padding-bottom: 12px;
+  }
+
+  .home-art {
+    min-height: 300px;
+    margin: 12px;
+  }
+
   nav {
     justify-content: flex-start;
     overflow-x: auto;
@@ -621,6 +892,19 @@ dialog button {
 }
 
 @media (max-width: 420px) {
+  .home-page {
+    padding: 12px;
+  }
+
+  .home-copy h1 {
+    font-size: clamp(3.75rem, 20vw, 5rem);
+  }
+
+  .home-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
   .tdee-page {
     padding-inline: 12px;
   }
@@ -634,11 +918,18 @@ dialog button {
   :root,
   body {
     scroll-behavior: auto;
-    transition-duration: 0.01ms;
   }
 
-  body::before {
+  .motion-entry,
+  .motion-ready .motion-entry.motion-entered {
+    opacity: 1;
     animation: none;
-    will-change: auto;
+    filter: none;
+    transform: none;
+  }
+
+  dialog[open],
+  dialog::backdrop {
+    animation: none;
   }
 }

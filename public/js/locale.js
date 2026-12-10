@@ -89,6 +89,9 @@ export function navigateToLocale(locale) {
 export function redirectToSavedLocale() {
   const segments = window.location.pathname.split("/").filter(Boolean);
   if (segments[0] && SUPPORTED_LOCALES.includes(segments[0])) return false;
+  if (segments.length > 1 || (segments.length === 1 && !PAGE_FILES.includes(segments[0]))) {
+    return false;
+  }
   const locale = storedLocale();
   if (locale === "en") return false;
   const next = new URL(pageUrl(locale), window.location.origin);

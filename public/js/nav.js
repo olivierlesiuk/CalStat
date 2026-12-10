@@ -8,6 +8,10 @@ import {
   translate
 } from "./locale.js";
 
+import("./motion.js").catch((error) => {
+  console.error("CalStat's optional motion enhancement could not be loaded.", error);
+});
+
 function createLink(label, href) {
   const link = document.createElement("a");
   link.href = pageUrl(getLocale(), href);

@@ -20,14 +20,25 @@
       <div data-site-nav></div>
     </header>
 
-    <main>
-      <h1>CalStat</h1>
-      <p>Explore everyday foods and drinks to see calories, sugar, and caffeine.</p>
-      <p>Choose a metric and compare familiar serving sizes.</p>
-      <p><a href="mode.html">Start Exploring</a></p>
-      <button type="button" aria-haspopup="dialog" aria-controls="bulletin-modal">
-        Information Bulletin
-      </button>
+    <main class="home-page">
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="home-eyebrow">CALSTAT / 01</p>
+          <h1 id="home-title">CalStat</h1>
+          <p>Explore everyday foods and drinks to see calories, sugar, and caffeine.</p>
+          <p>Choose a metric and compare familiar serving sizes.</p>
+          <div class="home-actions">
+            <a class="home-primary" href="/de/mode.html">Start Exploring</a>
+            <button type="button" aria-haspopup="dialog" aria-controls="bulletin-modal">
+              Information Bulletin
+            </button>
+          </div>
+        </div>
+        <div class="home-art" aria-hidden="true">
+          <img src="/assets/avocado-with-a-smile-svgrepo-com.svg" alt="">
+          <span class="home-art-note">Choose a metric and compare familiar serving sizes.</span>
+        </div>
+      </section>
     </main>
 
     <dialog id="bulletin-modal" aria-labelledby="bulletin-title">
