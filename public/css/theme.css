@@ -267,26 +267,198 @@ dialog button {
   cursor: pointer;
 }
 
+.tdee-page {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: 24px 20px 36px;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.tdee-page h1 {
+  align-self: center;
+  font-size: 2.25rem;
+}
+
+.tdee-intro {
+  align-self: center;
+  text-align: center;
+}
+
+.tdee-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 12px;
+}
+
+.tdee-panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.tdee-panel h2,
+.tdee-panel h3 {
+  margin-top: 0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.tdee-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tdee-fields label,
+.tdee-panel fieldset label {
+  display: grid;
+  gap: 5px;
+  font-weight: 650;
+}
+
+.tdee-fields input,
+.tdee-fields select,
+.tdee-panel input[type="range"] {
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.tdee-panel fieldset {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 10px;
+  border: 1px solid var(--line);
+}
+
+.tdee-panel fieldset label {
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.tdee-result {
+  margin: 10px 0;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.equation-values {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.equation-values div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.equation-values dt,
+.equation-values dd {
+  margin: 0;
+}
+
+.tdee-wide {
+  grid-column: 1 / -1;
+}
+
+.primary-button,
+.macro-options button,
+.tdee-links button,
+.tdee-links a {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  margin-top: 14px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.form-error,
+.saved-state {
+  padding: 10px 12px;
+  border: 1px solid var(--focus);
+  border-radius: 4px;
+}
+
+.muted-copy,
+.saved-state {
+  color: var(--muted);
+}
+
+.macro-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.macro-options button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.macro-results {
+  display: grid;
+  margin-top: 12px;
+  gap: 4px;
+}
+
+.macro-results p {
+  margin: 0;
+}
+
+.tdee-links {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .tdee-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tdee-wide {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 420px) {
-  nav {
-    min-height: 60px;
-    padding-inline: 8px;
-    justify-content: flex-start;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
+  .tdee-page {
+    padding-inline: 12px;
   }
 
-  nav > * {
-    flex: 0 0 auto;
-  }
-
-  nav a {
-    padding-inline: 5px;
-  }
-
-  nav button {
-    padding-inline: 4px;
+  .tdee-fields {
+    grid-template-columns: 1fr;
   }
 }
 

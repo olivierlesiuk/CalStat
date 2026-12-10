@@ -212,8 +212,12 @@ function restoreProfile() {
 function updateBodyFatOption() {
   const available = bodyFatSelect.value !== "";
   katchOption.hidden = !available;
-  if (!available && selectedEquation() === "katch") {
-    form.querySelector("input[value='mifflin']").checked = true;
+  const description = document.querySelector("#body-fat-description");
+  if (available) {
+    const value = Number(bodyFatSelect.value);
+    description.textContent = `About ${value}% is a broad visual estimate for some adults. Appearance varies with sex, age, genetics, muscle, and fat distribution; it is not a diagnosis.`;
+  } else {
+    description.textContent = "Appearance varies with age, sex, genetics, and fat distribution. This is an estimate, not a diagnosis.";
   }
 }
 
