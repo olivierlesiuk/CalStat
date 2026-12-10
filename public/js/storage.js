@@ -59,7 +59,7 @@ export function validateTdeeProfile(profile) {
   if (!["male", "female", "average"].includes(profile.sex)) {
     return null;
   }
-  if (!["mifflin", "harris", "katch"].includes(profile.equation)) {
+  if (!["mifflin", "harris", "katch", "average"].includes(profile.equation)) {
     return null;
   }
   if (!isFiniteInRange(profile.activity, 1.2, 1.9)) {

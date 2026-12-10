@@ -9,6 +9,9 @@ const sexSelect = document.querySelector("#sex");
 const activitySelect = document.querySelector("#activity");
 const bodyFatSelect = document.querySelector("#body-fat");
 const katchOption = document.querySelector("#katch-option");
+const advancedToggle = document.querySelector("#advanced-equation-toggle");
+const equationOptions = document.querySelector("#equation-options");
+const goalPanel = document.querySelector("#goal-panel");
 const goalRange = document.querySelector("#goal-adjustment");
 const errorMessage = document.querySelector("#tdee-error");
 const result = document.querySelector("#tdee-result");
@@ -54,7 +57,13 @@ function calculateKatch(weight, bodyFat) {
 }
 
 function selectedEquation() {
-  return form.querySelector("input[name='equation']:checked")?.value || "mifflin";
+  return form.querySelector("input[name='equation']:checked")?.value || "average";
+}
+
+function availableEstimateAverage() {
+  const values = [estimates.mifflin, estimates.harris, estimates.katch]
+    .filter((value) => Number.isFinite(value));
+  return rounded(values.reduce((sum, value) => sum + value, 0) / values.length);
 }
 
 function readNumbers() {
@@ -91,6 +100,13 @@ function calculate() {
     result.textContent = "Your TDEE is: — kcal/day";
     equationValues.replaceChildren();
     savedState.textContent = "No estimate saved yet.";
+    advancedToggle.disabled = true;
+    equationOptions.hidden = true;
+    advancedToggle.setAttribute("aria-expanded", "false");
+    goalPanel.classList.add("is-disabled");
+    goalRange.disabled = true;
+    document.querySelector("#goal-prerequisite").hidden = false;
+    document.querySelectorAll("[data-macro]").forEach((button) => { button.disabled = true; });
     return false;
   }
 
@@ -104,15 +120,22 @@ function calculate() {
     katch: bodyFat === null ? null : Math.round(calculateKatch(weight, bodyFat) * activity)
   };
 
-  if (!estimates.katch && selectedEquation() === "katch") {
-    form.querySelector("input[value='mifflin']").checked = true;
+  const available = estimates.katch !== null;
+  if (!available && selectedEquation() === "katch") {
+    form.querySelector("input[value='average']").checked = true;
   }
   renderResults();
+  advancedToggle.disabled = false;
+  goalPanel.classList.remove("is-disabled");
+  goalRange.disabled = false;
+  document.querySelector("#goal-prerequisite").hidden = true;
+  document.querySelectorAll("[data-macro]").forEach((button) => { button.disabled = false; });
   saveProfile();
   return true;
 }
 
 function renderEquationValues() {
+  if (!equationValues) return;
   equationValues.replaceChildren();
   for (const [name, value] of Object.entries(estimates)) {
     if (value === null) continue;
@@ -140,7 +163,9 @@ function macroGrams(calories) {
 function renderResults() {
   if (!estimates) return;
   const equation = selectedEquation();
-  const tdee = estimates[equation] ?? estimates.mifflin;
+  const tdee = equation === "average"
+    ? availableEstimateAverage()
+    : (estimates[equation] ?? estimates.mifflin);
   result.textContent = `Your TDEE is: ${rounded(tdee).toLocaleString()} kcal/day`;
 
   renderEquationValues();
@@ -165,11 +190,16 @@ function renderResults() {
   container.append(heading, maintenanceLine, goalLine);
 
   equationNote.textContent = "The selected estimate is adjusted by a weekly activity multiplier. TDEE is an estimate, not a fixed requirement.";
+
+  goalPanel.hidden = !estimates;
 }
 
 function saveProfile() {
   if (!estimates) return false;
-  const tdee = estimates[selectedEquation()] ?? estimates.mifflin;
+  const selected = selectedEquation();
+  const tdee = selected === "average"
+    ? availableEstimateAverage()
+    : (estimates[selected] ?? estimates.mifflin);
   const profile = {
     age: Number(ageInput.value),
     weightKg: Number(weightInput.value),
@@ -221,17 +251,19 @@ function updateBodyFatOption() {
   }
 }
 
+advancedToggle.addEventListener("click", () => {
+  const opening = equationOptions.hidden;
+  equationOptions.hidden = !opening;
+  advancedToggle.setAttribute("aria-expanded", String(opening));
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   calculate();
 });
 
 form.addEventListener("input", () => {
-  if (estimates) {
-    calculate();
-  } else if (ageInput.value && weightInput.value && heightInput.value) {
-    calculate();
-  }
+  if (estimates) calculate();
 });
 
 bodyFatSelect.addEventListener("change", updateBodyFatOption);
