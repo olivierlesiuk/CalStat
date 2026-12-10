@@ -46,7 +46,6 @@
 .category-filters button,
 .catalog-search button,
 .swap-list button,
-.visualizer-controls button,
 #theine-info {
   min-height: 44px;
   padding: 8px 14px;
@@ -195,14 +194,36 @@
   text-align: center;
 }
 
-.visualizer-controls {
-  display: flex;
-  justify-content: flex-end;
+.visualizer-replay {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgb(38 51 44 / 16%);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
-.visualizer-controls button:disabled {
+.visualizer-replay:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.visualizer-replay:disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
   cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .theine-popover {

@@ -52,6 +52,11 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -338,6 +343,8 @@ main > button {
   margin-inline: auto;
   padding: clamp(20px, 5vw, 64px);
   align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .home-hero {
@@ -465,6 +472,215 @@ main > button {
   color: var(--muted);
   font-size: 0.82rem;
   text-align: center;
+}
+
+.home-section,
+.home-last-call {
+  width: 100%;
+  scroll-margin-top: 88px;
+}
+
+.home-section {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--jade));
+}
+
+.home-section-heading {
+  max-width: 720px;
+}
+
+.home-section-heading h2,
+.home-tdee-copy h2,
+.home-last-call h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.home-section-heading > p:last-child,
+.home-tdee-copy > p:not(.home-eyebrow) {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.home-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-metric-card {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard),
+    opacity var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.home-metric-calories {
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--sun) 25%, var(--surface)));
+}
+
+.home-metric-sugar {
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--jade) 28%, var(--surface)));
+}
+
+.home-metric-caffeine {
+  background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--brown) 17%, var(--surface)));
+}
+
+.home-card-number {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.home-metric-card h3 {
+  margin: auto 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.home-metric-card p {
+  max-width: 24rem;
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.home-card-link {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.home-card-link span {
+  font-size: 1.25rem;
+}
+
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-steps article {
+  min-width: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.home-steps article > span {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.home-steps h3 {
+  margin: 24px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.home-steps p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-tdee {
+  grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
+  align-items: center;
+  background: var(--surface-muted);
+}
+
+.home-tdee-art {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse, color-mix(in srgb, var(--jade) 45%, transparent) 0 44%, transparent 45%),
+    color-mix(in srgb, var(--surface) 80%, var(--sun));
+}
+
+.home-tdee-art img {
+  width: min(52%, 180px);
+  filter: drop-shadow(0 18px 22px rgb(38 51 44 / 16%));
+  transform: rotate(-7deg);
+}
+
+.home-tdee-copy .home-primary,
+.home-last-call .home-primary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-last-call {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 7vw, 88px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--page);
+  text-align: center;
+}
+
+.home-last-call .home-eyebrow {
+  color: var(--jade);
+}
+
+.home-last-call h2 {
+  max-width: 780px;
+}
+
+.home-last-call .home-primary {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: #26332c;
+}
+
+@media (hover: hover) {
+  .home-metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
 }
 
 dialog {
@@ -606,9 +822,11 @@ dialog button {
   width: 100%;
   gap: 12px;
   min-width: 0;
+  align-items: start;
 }
 
 .tdee-panel {
+  align-self: start;
   min-width: 0;
   padding: 18px;
   border: 1px solid var(--line);
@@ -865,11 +1083,37 @@ dialog button {
     margin: 12px;
   }
 
+  .home-section {
+    padding: 28px 20px;
+  }
+
+  .home-metric-grid,
+  .home-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-metric-card {
+    min-height: 220px;
+  }
+
+  .home-tdee {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tdee-art {
+    min-height: 210px;
+  }
+
   nav {
     justify-content: flex-start;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
   }
 
   nav a,
@@ -888,6 +1132,18 @@ dialog button {
 
   .tdee-wide {
     grid-column: auto;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .home-metric-grid,
+  .home-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-metric-card:last-child,
+  .home-steps article:last-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -917,6 +1173,10 @@ dialog button {
 @media (prefers-reduced-motion: reduce) {
   :root,
   body {
+    scroll-behavior: auto;
+  }
+
+  html {
     scroll-behavior: auto;
   }
 

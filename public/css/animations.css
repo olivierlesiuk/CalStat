@@ -8,7 +8,7 @@
     transform: translateX(-50%);
 	opacity: 0;
 	background-color: var(--liquid-color, #6db6de);
-    animation: pour-stream 700ms ease-out forwards;
+    animation: pour-stream var(--motion-duration-pour) var(--motion-ease-pour) forwards;
 }
 
 @keyframes pour-stream {
@@ -31,17 +31,17 @@
     height: 100%;
     transform-origin: bottom;
     transform: scaleY(var(--fill-level, 0.5));
-    transition: transform 250ms ease;
+    transition: transform var(--motion-duration-liquid) var(--motion-ease-standard);
     background-color: var(--liquid-color, #4f99c1);
 }
 
 .liquid-fill.liquid-rise {
-    animation: liquid-rise 700ms ease-out both;
+    animation: liquid-rise var(--motion-duration-fill) var(--motion-ease-pour) both;
 }
 
 @keyframes dish-enter {
-    from {opacity: 0; transform: translateY(12px) scale(0.9);}
-    to {opacity: 1; transform: translateY(0) scale(1);}
+    from {opacity: 0; transform: translateY(12px);}
+    to {opacity: 1; transform: translateY(0);}
 }
 
 .vessel-container {
@@ -131,7 +131,7 @@
     font-size: 0.65rem;
     line-height: 1.2;
     text-align: center;
-    animation: dish-enter 450ms ease-out both;
+    animation: dish-enter var(--motion-duration-settle) var(--motion-ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

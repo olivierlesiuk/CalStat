@@ -11,6 +11,7 @@ A user opens CalStat on mobile (`375px`) or desktop (`1280px+`) in English, Poli
 ## Invariants (rules that never break)
 - **Zero AI at runtime:** No LLM APIs, prompt boxes, or runtime AI calls; all data lives in static `.json` files.
 - **Mobile-first & accessible:** Designed for `375px` to `1280px+`, tap targets >= 44px, visible focus rings, `Escape` closes all modals, and `prefers-reduced-motion` is respected. Motion is limited to one-time entrance/reveal effects and visualizer feedback, using `transform`, `opacity`, and `filter`; essential content remains visible without JavaScript.
+- **Visualizer replay control:** Keep the localized, keyboard-operable 44px play control absolutely positioned inside the visualizer stage so it never changes document flow and survives visualizer redraws.
 - **XSS-safe plain text:** All user search and numeric inputs are sanitized and rendered via `textContent` only—never `innerHTML`.
 - **Serving caps & safe math:** Solids cap at `1000 g` (`1 kg`), liquids cap at `1000 ml` (`1 L`); missing numeric values display `"Uh, oh! This information is missing."` instead of `NaN` or `undefined`.
 - **Single responsibility:** Every file has one clear job. Keep modules focused and short where practical; there is no hard line-count ceiling.
@@ -32,6 +33,7 @@ A user opens CalStat on mobile (`375px`) or desktop (`1280px+`) in English, Poli
 3. **`localStorage` for UI preferences and the user's TDEE profile.** Why: Persists Dark Mode, Larger Text (`100%` <-> `115%`), and the user's editable estimate across pages without accounts or cookies. Product and bulletin JSON remain fetched fresh and are never cached there.
 4. **Vercel static hosting with `public/` as output and a root `404.html`.** Why: Existing HTML/asset URLs resolve directly, while Vercel serves the custom not-found page only for missing files. Do not rewrite valid files through a catch-all.
 5. **Explicit static pages for `en`, `pl`, `es`, and `de`.** Give each locale crawlable page URLs and translated interface/content, with links between equivalent pages. This supports indexing without runtime translation or server-side rendering.
+6. **A long-scroll localized homepage with static feature destinations.** Keep discovery and orientation in one navigable page with in-page anchors, while catalog and TDEE tools retain their dedicated static routes and complete existing interactions.
 
 ## Conflicts & resolutions
 - **Rich visualizers + search/unit math.** -> Resolution: Split catalog logic (`catalog.js`) from vessel DOM/animation rendering (`visualizer.js`) and data loading (`data.js`). Reason: Keeps each module focused on one concern and easier to understand and test.
@@ -57,7 +59,7 @@ A user opens CalStat on mobile (`375px`) or desktop (`1280px+`) in English, Poli
 ## Final milestone plan (M09 — Demo, Localization & Final Polish)
 M09 is planned work. Complete these six steps in order and update `PHASE_LOG.md` with actual implementation and verification results; do not mark work complete before its checks pass.
 
-1. **Layout and usability audit:** Review every page at `375px` and `1280px+`; reduce cramped controls and misalignment; rebalance section widths and content density. Do not leave 40% or more of a primary section as unintended empty space when existing content can use it. Preserve intentional breathing room. Check 44px tap targets, keyboard focus, text scaling, modal focus/escape behavior, and reduced motion.
+1. **Layout and usability audit:** Review every page at `375px` and `1280px+`; reduce cramped controls and misalignment; rebalance section widths and content density. The homepage is a long-scroll sequence with locale-aware in-page navigation and contextual links to the full tools. Do not leave 40% or more of a primary section as unintended empty space when existing content can use it. Preserve intentional breathing room. Check 44px tap targets, keyboard focus, text scaling, modal focus/escape behavior, and reduced motion.
 2. **Visual system and CSS overhaul:** Replace the current palette/styling with a cohesive cozy, professional system using whites, emerald, jade, brown, and yellow; use dark greys in place of whites in dark mode while retaining readable contrast. Make CSS the primary visual layer. Use shared timing/easing tokens and restrained one-time CSS entrances/visualizer feedback, animating only `transform`, `opacity`, and `filter`; do not add continuous ambient motion. Do not copy reference implementations. Keep rendering lightweight and disable motion for reduced-motion preferences.
 3. **Catalog discovery and selection dialog:** Give each product button an accessible, legible colored label or edge marker using that product's JSON `paletteColor`. Show at most five matching product buttons in the catalog view. If more matches exist, provide **Show more**, opening an accessible bulletin-style dialog with compact, scrollable product buttons. Selecting a result closes the dialog fully before focusing/scrolling to the visualizer and starting the same animation as an inline selection. Preserve search, category filters, keyboard operation, focus restoration, safe text rendering, and reduced-motion behavior.
 4. **Catalog expansion and data quality:** Expand from 50 products to at least 100 unique entries, mixing recognizable real brands and generic products across existing categories. Use reliable nutrition references and record sources for additions in a maintainable project document. Validate unique IDs, required fields, finite nutrition/macros, palette colors, serving/density values, and alternative references; exercise search, filters, swaps, serving conversions, and empty/no-match states.
@@ -85,7 +87,7 @@ M09 is planned work. Complete these six steps in order and update `PHASE_LOG.md`
 |---|---|
 | `vercel.json` | Publish `public/` as static output without overriding existing files |
 | `public/404.html` | Vercel custom not-found page for missing static routes |
-| `public/index.html` | Minimalist landing page and general bulletin modal shell |
+| `public/index.html` | Long-scroll discovery homepage and general bulletin modal shell |
 | `public/mode.html` | 3-metric selection screen and metric bulletin modal shell |
 | `public/catalog.html` | Search, category filter, serving controls, visualizer stage, and swaps |
 | `public/tdee.html` | Adult TDEE inputs, estimates, goal targets, macro choices, and education entry points |

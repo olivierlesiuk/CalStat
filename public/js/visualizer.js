@@ -1,3 +1,5 @@
+import { translate, translateProductName } from "./locale.js";
+
 // The visualizer replaces the placeholder inside #visualizer-stage.
 // product is one product object from products.json.
 // baseAmount is the current amount in g for food or ml for drinks.
@@ -6,10 +8,16 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
     const stage = document.querySelector("#visualizer-stage");
     if (!stage || !product) return;
 
-    stage.replaceChildren();
+    const replayButton = stage.querySelector("#replay-visualizer");
+    [...stage.childNodes].forEach((child) => {
+        if (child !== replayButton) child.remove();
+    });
     const vesselContainer = document.createElement("div");
     vesselContainer.setAttribute("role", "img");
-    vesselContainer.setAttribute("aria-label", `${product.name}, served in a ${product.vesselType}`);
+    vesselContainer.setAttribute("aria-label", translate("{product}, served in a {vessel}", {
+        product: translateProductName(product),
+        vessel: translate(product.vesselType)
+    }));
     vesselContainer.classList.add(
         "vessel-container",
         `vessel-${product.vesselType}`
@@ -40,8 +48,9 @@ export function renderVisualizer(product, baseAmount, { replay = false } = {}) {
             break;
         default: {
             const message = document.createElement("p");
-            message.textContent = "This product has an unsupported vessel type.";
-            stage.replaceChildren(message);
+            message.textContent = translate("This product has an unsupported vessel type.");
+            if (replayButton) replayButton.disabled = true;
+            stage.append(message);
             return;
         }
     }
@@ -74,7 +83,7 @@ function addFoodShape(container, product) {
     // TODO (M07 step 2): Use the serving amount to scale this dish shape, within the visual cap.
     const food = document.createElement("div");
     food.classList.add("dish-visualizer");
-    food.textContent = product.name;
+    food.textContent = translateProductName(product);
     food.style.setProperty("--liquid-color", product.paletteColor);
     container.append(food);
 }

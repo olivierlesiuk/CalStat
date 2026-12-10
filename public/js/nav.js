@@ -3,6 +3,7 @@ import {
   applyLocale,
   getLocale,
   navigateToLocale,
+  pageFile,
   pageUrl,
   redirectToSavedLocale,
   translate
@@ -15,6 +16,13 @@ import("./motion.js").catch((error) => {
 function createLink(label, href) {
   const link = document.createElement("a");
   link.href = pageUrl(getLocale(), href);
+  link.textContent = translate(label);
+  return link;
+}
+
+function createSectionLink(label, section) {
+  const link = document.createElement("a");
+  link.href = `${window.location.pathname}#${section}`;
   link.textContent = translate(label);
   return link;
 }
@@ -60,11 +68,20 @@ function mountNavigation() {
   brandMark.alt = "";
   brandMark.setAttribute("aria-hidden", "true");
   brandLink.prepend(brandMark);
+  const pageLinks = pageFile() === "index.html"
+    ? [
+      createSectionLink("Explore", "explore"),
+      createSectionLink("How it works", "how-it-works"),
+      createSectionLink("TDEE", "tdee")
+    ]
+    : [
+      createLink("Metrics", "mode.html"),
+      createLink("Catalog", "catalog.html"),
+      createLink("TDEE", "tdee.html")
+    ];
   nav.append(
     brandLink,
-    createLink("Metrics", "mode.html"),
-    createLink("Catalog", "catalog.html"),
-    createLink("TDEE", "tdee.html")
+    ...pageLinks
   );
 
   const themeToggle = createButton("Dark mode", "Toggle dark mode");

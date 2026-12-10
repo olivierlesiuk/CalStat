@@ -20,15 +20,16 @@
       <div data-site-nav></div>
     </header>
 
-    <main class="home-page">
+    <main class="home-page" id="top">
       <section class="home-hero" aria-labelledby="home-title">
         <div class="home-copy">
-          <p class="home-eyebrow">CALSTAT / 01</p>
+          <p class="home-eyebrow">DAILY NUTRITION / AT A GLANCE</p>
           <h1 id="home-title">CalStat</h1>
           <p>Explore everyday foods and drinks to see calories, sugar, and caffeine.</p>
           <p>Choose a metric and compare familiar serving sizes.</p>
           <div class="home-actions">
-            <a class="home-primary" href="/de/mode.html">Start Exploring</a>
+            <a class="home-primary" href="/de/index.html#explore">Start Exploring</a>
+            <a href="/de/index.html#tdee">Estimate your needs</a>
             <button type="button" aria-haspopup="dialog" aria-controls="bulletin-modal">
               Information Bulletin
             </button>
@@ -36,8 +37,50 @@
         </div>
         <div class="home-art" aria-hidden="true">
           <img src="/assets/avocado-with-a-smile-svgrepo-com.svg" alt="">
-          <span class="home-art-note">Choose a metric and compare familiar serving sizes.</span>
+          <span class="home-art-note">A clearer picture of everyday portions.</span>
         </div>
+      </section>
+
+      <section id="explore" class="home-section home-explore" aria-labelledby="explore-title">
+        <div class="home-section-heading">
+          <p class="home-eyebrow">THREE WAYS TO LOOK</p>
+          <h2 id="explore-title">Small choices, made easier to see.</h2>
+          <p>Pick a familiar measure and explore the portions behind it.</p>
+        </div>
+        <div class="home-metric-grid">
+          <a class="home-metric-card home-metric-calories" href="/de/catalog.html?mode=calories"><span class="home-card-number">01 / ENERGY</span><h3>Calories</h3><p>See how everyday portions fit into a day's energy.</p><span class="home-card-link">Explore calories <span aria-hidden="true">↗</span></span></a>
+          <a class="home-metric-card home-metric-sugar" href="/de/catalog.html?mode=sugar"><span class="home-card-number">02 / SUGAR</span><h3>Sugar</h3><p>Put the grams in a portion into a tangible comparison.</p><span class="home-card-link">Explore sugar <span aria-hidden="true">↗</span></span></a>
+          <a class="home-metric-card home-metric-caffeine" href="/de/catalog.html?mode=caffeine"><span class="home-card-number">03 / CAFFEINE</span><h3>Caffeine / Theine</h3><p>Compare the caffeine in drinks you know and enjoy.</p><span class="home-card-link">Explore caffeine <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="home-section home-method" aria-labelledby="method-title">
+        <div class="home-section-heading">
+          <p class="home-eyebrow">A LITTLE CONTEXT GOES A LONG WAY</p>
+          <h2 id="method-title">From a label to a picture.</h2>
+          <p>CalStat keeps the useful details close, without turning a quick question into a project.</p>
+        </div>
+        <div class="home-steps">
+          <article><span>01</span><h3>Choose something familiar</h3><p>Search a broad mix of drinks, snacks, meals, and ingredients.</p></article>
+          <article><span>02</span><h3>Set the portion</h3><p>Adjust a serving and see the numbers move with it.</p></article>
+          <article><span>03</span><h3>Explore at your pace</h3><p>Compare alternatives and learn what the numbers can—and cannot—tell you.</p></article>
+        </div>
+      </section>
+
+      <section id="tdee" class="home-section home-tdee" aria-labelledby="tdee-title">
+        <div class="home-tdee-art" aria-hidden="true"><img src="/assets/avocado-with-a-smile-svgrepo-com.svg" alt=""></div>
+        <div class="home-tdee-copy">
+          <p class="home-eyebrow">YOUR NUMBERS, WITH CONTEXT</p>
+          <h2 id="tdee-title">A daily estimate, not a rulebook.</h2>
+          <p>Explore an adult-only estimate of daily energy needs, compare the formulas, and see how a serving relates to your selected target.</p>
+          <a class="home-primary" href="/de/tdee.html">Open the TDEE estimator <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="home-last-call" aria-labelledby="last-call-title">
+        <p class="home-eyebrow">CURIOUS IS A GOOD PLACE TO START</p>
+        <h2 id="last-call-title">Make the everyday a little more visible.</h2>
+        <a class="home-primary" href="/de/index.html#explore">Choose a metric <span aria-hidden="true">↑</span></a>
       </section>
     </main>
 

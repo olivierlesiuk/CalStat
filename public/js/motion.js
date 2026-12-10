@@ -1,6 +1,6 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const targets = document.querySelectorAll(
-  "main > h1, main > section, main > aside, main > form, main > nav, .metric-card, .home-art"
+  "main > h1, main > section, main > aside, main > form, main > nav, .metric-card, .home-art, .home-metric-card, .home-steps article"
 );
 
 if (!reducedMotion && targets.length && "IntersectionObserver" in window) {
