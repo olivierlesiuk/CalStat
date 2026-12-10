@@ -496,6 +496,12 @@ dialog button {
   opacity: 1;
 }
 
+.advanced-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 @media (max-width: 700px) {
   .tdee-layout {
     grid-template-columns: 1fr;

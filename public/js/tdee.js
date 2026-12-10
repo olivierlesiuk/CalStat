@@ -103,8 +103,10 @@ function calculate() {
     advancedToggle.disabled = true;
     equationOptions.hidden = true;
     advancedToggle.setAttribute("aria-expanded", "false");
+    advancedToggle.setAttribute("aria-pressed", "false");
     goalPanel.classList.add("is-disabled");
     goalRange.disabled = true;
+    goalRange.setAttribute("aria-disabled", "true");
     document.querySelector("#goal-prerequisite").hidden = false;
     document.querySelectorAll("[data-macro]").forEach((button) => { button.disabled = true; });
     return false;
@@ -126,8 +128,10 @@ function calculate() {
   }
   renderResults();
   advancedToggle.disabled = false;
+  advancedToggle.setAttribute("aria-pressed", String(!equationOptions.hidden));
   goalPanel.classList.remove("is-disabled");
   goalRange.disabled = false;
+  goalRange.setAttribute("aria-disabled", "false");
   document.querySelector("#goal-prerequisite").hidden = true;
   document.querySelectorAll("[data-macro]").forEach((button) => { button.disabled = false; });
   saveProfile();
@@ -191,7 +195,7 @@ function renderResults() {
 
   equationNote.textContent = "The selected estimate is adjusted by a weekly activity multiplier. TDEE is an estimate, not a fixed requirement.";
 
-  goalPanel.hidden = !estimates;
+  // Goal controls remain visible; disabled state is the only unavailable condition.
 }
 
 function saveProfile() {
@@ -255,6 +259,7 @@ advancedToggle.addEventListener("click", () => {
   const opening = equationOptions.hidden;
   equationOptions.hidden = !opening;
   advancedToggle.setAttribute("aria-expanded", String(opening));
+  advancedToggle.setAttribute("aria-pressed", String(opening));
 });
 
 form.addEventListener("submit", (event) => {
