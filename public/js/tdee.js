@@ -246,15 +246,22 @@ function restoreProfile() {
   macroSplit = profile.macroSplit;
   const equation = form.querySelector(`input[name='equation'][value='${profile.equation}']`);
   if (equation) equation.checked = true;
-  const restoreAdvanced = profile.advancedEnabled === true;
-  advancedToggle.setAttribute("aria-pressed", String(restoreAdvanced));
-  advancedToggle.setAttribute("aria-expanded", String(restoreAdvanced));
-  equationOptions.hidden = !restoreAdvanced;
+  const averageRadio = form.querySelector("input[name='equation'][value='average']");
+  if (averageRadio) averageRadio.checked = true;
+  advancedToggle.setAttribute("aria-pressed", "false");
+  advancedToggle.setAttribute("aria-expanded", "false");
+  equationOptions.hidden = true;
   updateBodyFatOption();
   document.querySelectorAll("[data-macro]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.macro === macroSplit));
   });
   calculate();
+
+  const averageRadio = form.querySelector("input[name='equation'][value='average']");
+  if (averageRadio) averageRadio.checked = true;
+  advancedToggle.setAttribute("aria-pressed", "false");
+  advancedToggle.setAttribute("aria-expanded", "false");
+  equationOptions.hidden = true;
 }
 
 function updateBodyFatOption() {
