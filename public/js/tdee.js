@@ -1,5 +1,5 @@
 import { getBulletin } from "./data.js";
-import { getTdeeProfile, setTdeeProfile } from "./storage.js";
+import { clearTdeeResetMarker, getTdeeProfile, isTdeeResetPending, setTdeeProfile } from "./storage.js";
 
 const form = document.querySelector("#tdee-form");
 const ageInput = document.querySelector("#age");
@@ -199,6 +199,7 @@ function renderResults() {
 }
 
 function saveProfile() {
+  if (isTdeeResetPending()) return false;
   if (!estimates) return false;
   const selected = selectedEquation();
   const tdee = selected === "average"
@@ -326,4 +327,9 @@ document.querySelectorAll("input[name='equation']").forEach((radio) => {
 });
 
 updateBodyFatOption();
-restoreProfile();
+if (isTdeeResetPending()) {
+  clearTdeeResetMarker();
+  estimates = null;
+} else {
+  restoreProfile();
+}

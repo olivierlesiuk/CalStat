@@ -116,8 +116,25 @@ export function setTdeeProfile(profile) {
   }
 }
 
+export function isTdeeResetPending() {
+  try {
+    return sessionStorage.getItem("calstat_tdee_reset_pending") === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function clearTdeeResetMarker() {
+  try {
+    sessionStorage.removeItem("calstat_tdee_reset_pending");
+  } catch {
+    return;
+  }
+}
+
 export function clearTdeeProfile() {
   try {
+    sessionStorage.setItem("calstat_tdee_reset_pending", "true");
     localStorage.removeItem(TDEE_PROFILE_KEY);
     return true;
   } catch {
