@@ -54,6 +54,11 @@ header {
 }
 
 footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
   border-top: 1px solid var(--line);
   background: var(--surface-muted);
   color: var(--muted);
@@ -470,6 +475,25 @@ dialog button {
 .tdee-panel.is-disabled button,
 .tdee-panel.is-disabled output {
   opacity: 0.55;
+}
+
+.tdee-reset-button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.tdee-reset-button:hover,
+.tdee-reset-button:focus-visible {
+  border-color: var(--line);
+  opacity: 1;
 }
 
 @media (max-width: 700px) {

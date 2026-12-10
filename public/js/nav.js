@@ -1,4 +1,4 @@
-import { getTextScale, getTheme, setTextScale, setTheme } from "./storage.js";
+import { clearTdeeProfile, getTextScale, getTheme, setTextScale, setTheme } from "./storage.js";
 
 function createLink(label, href) {
   const link = document.createElement("a");
@@ -88,4 +88,20 @@ function mountNavigation() {
   applyPreferences();
 }
 
+function mountTdeeReset() {
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+
+  const button = createButton("Reset TDEE", "Reset saved TDEE estimate");
+  button.className = "tdee-reset-button";
+  button.title = "Clear only your saved CalStat TDEE estimate";
+  button.addEventListener("click", () => {
+    if (!clearTdeeProfile()) return;
+    window.dispatchEvent(new CustomEvent("calstat:tdee-reset"));
+    window.location.reload();
+  });
+  footer.append(button);
+}
+
 mountNavigation();
+mountTdeeReset();

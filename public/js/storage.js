@@ -115,3 +115,12 @@ export function setTdeeProfile(profile) {
     return false;
   }
 }
+
+export function clearTdeeProfile() {
+  try {
+    localStorage.removeItem(TDEE_PROFILE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
