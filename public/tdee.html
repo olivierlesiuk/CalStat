@@ -61,27 +61,31 @@
         <section class="tdee-panel" aria-labelledby="estimate-heading">
           <h2 id="estimate-heading">Estimate</h2>
           <p id="tdee-result" class="tdee-result">Your TDEE is: — kcal/day</p>
-          <fieldset>
+          <button type="button" id="advanced-equation-toggle" class="advanced-toggle" aria-expanded="false" aria-controls="equation-options" disabled>
+            Advanced formula choice
+          </button>
+          <fieldset id="equation-options" hidden>
             <legend>Equation used for your selected TDEE</legend>
-            <label><input type="radio" name="equation" value="mifflin" checked> Mifflin-St Jeor</label>
+            <label><input type="radio" name="equation" value="average" checked> Average of available formulas</label>
+            <label><input type="radio" name="equation" value="mifflin"> Mifflin-St Jeor</label>
             <label><input type="radio" name="equation" value="harris"> Revised Harris-Benedict</label>
             <label id="katch-option" hidden><input type="radio" name="equation" value="katch"> Katch-McArdle</label>
           </fieldset>
-          <dl id="equation-values" class="equation-values"></dl>
           <p id="equation-note" class="muted-copy"></p>
         </section>
 
-        <section class="tdee-panel tdee-wide" aria-labelledby="goal-heading">
+        <section id="goal-panel" class="tdee-panel tdee-wide is-disabled" aria-labelledby="goal-heading">
           <h2 id="goal-heading">Goal adjustment</h2>
+          <p id="goal-prerequisite" class="goal-prerequisite">You need to calculate your TDEE first!</p>
           <label for="goal-adjustment">Daily calorie adjustment</label>
-          <input id="goal-adjustment" type="range" min="-750" max="750" step="50" value="0">
+          <input id="goal-adjustment" type="range" min="-750" max="750" step="50" value="0" disabled>
           <output id="goal-output" for="goal-adjustment">Maintenance (0 kcal/day)</output>
 
           <h3>Macro split</h3>
           <div id="macro-options" class="macro-options" role="group" aria-label="Macro split">
-            <button type="button" data-macro="balanced" aria-pressed="true">Balanced 25 / 45 / 30</button>
-            <button type="button" data-macro="protein" aria-pressed="false">Protein 30 / 40 / 30</button>
-            <button type="button" data-macro="highCarb" aria-pressed="false">Higher carb 20 / 55 / 25</button>
+            <button type="button" data-macro="balanced" aria-pressed="true" disabled>Balanced 25 / 45 / 30</button>
+            <button type="button" data-macro="protein" aria-pressed="false" disabled>Protein 30 / 40 / 30</button>
+            <button type="button" data-macro="highCarb" aria-pressed="false" disabled>Higher carb 20 / 55 / 25</button>
           </div>
           <div id="macro-results" class="macro-results" aria-live="polite"></div>
         </section>
