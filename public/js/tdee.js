@@ -286,6 +286,10 @@ document.querySelectorAll("[data-macro]").forEach((button) => {
   });
 });
 
+window.addEventListener("calstat:tdee-reset", () => {
+  estimates = null;
+});
+
 window.addEventListener("pagehide", saveProfile);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") saveProfile();
