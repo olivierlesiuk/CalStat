@@ -7,8 +7,15 @@
     height: 100px;
     transform: translateX(-50%);
 	opacity: 0;
-	background-color: var(--liquid-color, #6db6de);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--liquid-color, #6db6de) 72%, #174e67), var(--liquid-color, #6db6de) 55%, color-mix(in srgb, var(--liquid-color, #6db6de) 72%, white));
+}
+
+.pour-stream.pour-active {
     animation: pour-stream var(--motion-duration-pour) var(--motion-ease-pour) forwards;
+}
+
+.pour-stream-soup {
+    height: 149px;
 }
 
 @keyframes pour-stream {
@@ -32,16 +39,54 @@
     transform-origin: bottom;
     transform: scaleY(var(--fill-level, 0.5));
     transition: transform var(--motion-duration-liquid) var(--motion-ease-standard);
-    background-color: var(--liquid-color, #4f99c1);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--liquid-color, #4f99c1) 76%, #173d50), var(--liquid-color, #4f99c1) 48%, color-mix(in srgb, var(--liquid-color, #4f99c1) 72%, white));
+}
+
+.liquid-fill::after {
+    position: absolute;
+    top: 0;
+    right: 8%;
+    width: 8%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 14%);
+    content: "";
 }
 
 .liquid-fill.liquid-rise {
     animation: liquid-rise var(--motion-duration-fill) var(--motion-ease-pour) both;
 }
 
+.food-liquid-fill {
+    position: absolute;
+    z-index: 0;
+    inset: 3px 2px 2px;
+    overflow: hidden;
+    border-radius: 50% 50% 64px 64px / 14px 14px 64px 64px;
+    transform: scaleY(var(--fill-level, 0));
+    transform-origin: bottom;
+    transition: transform var(--motion-duration-liquid) var(--motion-ease-standard);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--liquid-color) 76%, #49301f), var(--liquid-color) 48%, color-mix(in srgb, var(--liquid-color) 70%, white));
+}
+
+.food-liquid-fill::after {
+    position: absolute;
+    top: 0;
+    right: 9%;
+    width: 8%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 18%);
+    content: "";
+}
+
+.food-liquid-fill.liquid-rise {
+    animation: liquid-rise var(--motion-duration-fill) var(--motion-ease-pour) both;
+}
+
 @keyframes dish-enter {
-    from {opacity: 0; transform: translateY(12px);}
-    to {opacity: 1; transform: translateY(0);}
+    from {opacity: 0;}
+    to {opacity: 1;}
 }
 
 .vessel-container {
@@ -52,6 +97,21 @@
     display: grid;
     place-items: center;
     background: var(--surface);
+}
+
+.vessel-container.vessel-plate {
+    overflow: visible;
+    background: transparent;
+}
+
+.mug-body::after {
+    position: absolute;
+    z-index: 2;
+    inset: 3px 4px;
+    border-radius: 8px 8px 18px 18px;
+    box-shadow: inset 6px 0 rgb(255 255 255 / 22%), inset -5px 0 rgb(0 0 0 / 8%);
+    content: "";
+    pointer-events: none;
 }
 
 .shape-mug {
@@ -94,18 +154,53 @@
     clip-path: polygon(6% 0, 94% 0, 78% 100%, 22% 100%);
 }
 
-.shape-plate {
-    width: 132px;
-    height: 78px;
-    border: 4px solid var(--ink);
+.shape-glass::after {
+    position: absolute;
+    z-index: 2;
+    inset: 4px 12px;
+    left: auto;
+    right: 16px;
+    width: 8px;
     border-radius: 50%;
+    background: rgb(255 255 255 / 14%);
+    content: "";
+    pointer-events: none;
+}
+
+.shape-plate {
+    width: 164px;
+    height: 108px;
+    border: 1px solid color-mix(in srgb, var(--surface) 70%, var(--ink));
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--surface) 0 57%, color-mix(in srgb, var(--surface) 82%, var(--accent)) 58% 62%, var(--surface) 63%);
+    box-shadow: inset 0 2px 6px rgb(255 255 255 / 70%), 0 8px 18px rgb(0 0 0 / 16%);
 }
 
 .shape-bowl {
-    width: 132px;
-    height: 100px;
-    border: 4px solid var(--ink);
-    border-radius: 10px 10px 50% 50%;
+    width: 148px;
+    height: 108px;
+    overflow: hidden;
+    border: 2px solid color-mix(in srgb, var(--surface) 60%, var(--ink));
+    border-radius: 8px 8px 44px 44px;
+    background: var(--surface);
+    box-shadow: none;
+}
+
+.shape-bowl.soup-bowl {
+    isolation: isolate;
+}
+
+.shape-bowl.soup-bowl .food-liquid-fill {
+    inset: 2px;
+    border-radius: 6px 6px 42px 42px;
+}
+
+.shape-bowl::before {
+    display: none;
+}
+
+.shape-bowl.soup-bowl::before {
+    content: none;
 }
 
 .vessel-container .liquid-fill {
@@ -118,19 +213,18 @@
 }
 
 .dish-visualizer {
-    /* TODO (M07 step 2): Use a serving-scale custom property so larger servings look larger. */
     z-index: 1;
-    display: grid;
-    width: 78%;
-    min-height: 42px;
-    padding: 6px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--liquid-color, #b97848);
-    color: #fff;
-    font-size: 0.65rem;
-    line-height: 1.2;
-    text-align: center;
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    transform: scale(var(--serving-scale, 1));
+    transform-origin: center;
+    transition: transform var(--motion-duration-liquid) var(--motion-ease-standard);
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 18%));
+}
+
+.dish-visualizer.dish-enter {
     animation: dish-enter var(--motion-duration-settle) var(--motion-ease-out) both;
 }
 
@@ -146,9 +240,14 @@
     .liquid-fill.liquid-rise {
         animation: none;
     }
+    .food-liquid-fill {
+        transition: none;
+    }
+    .food-liquid-fill.liquid-rise {
+        animation: none;
+    }
     .dish-visualizer {
         animation: none;
         opacity: 1;
-        transform: none;
     }
 }

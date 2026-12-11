@@ -9,6 +9,7 @@ The local M09 makeover and final acceptance pass are complete. The homepage is a
 Some visual and data content remains intentionally replaceable:
 
 - The avocado SVG is used as the brand mark and as the motif in a CSS-built hero illustration. It is not a custom landscape scene; replace the artwork in `public/assets/avocado-with-a-smile-svgrepo-com.svg` and adjust `.home-art` / `.home-tdee-art` if commissioned imagery becomes available.
+- The catalog food visualizer uses Twemoji SVGs where the library has a suitable food icon and original product-specific SVGs for the remaining items. Soups and ramen use a portion-scaled bowl fill. All artwork is in `public/assets/food-icons/`; Twemoji graphics are licensed under CC BY 4.0, with credits in the bundled attribution file.
 - The catalog's initial vessel and product-list placeholders are replaced after the catalog module initializes. They are interface fallbacks, not content records.
 - `public/assets/data/products.json` contains 100 records. Nutrition values are educational estimates, not clinical measurements or guarantees about current packaging. `context/nutrition-sources.md` identifies referenced additions and explicitly notes that the first 50 records were not independently re-audited against product-specific labels in M09. Verify current market, recipe, and package labels before presenting the data as exact.
 - A production hostname has not been selected. There is no `public/sitemap.xml` yet; absolute sitemap URLs and deployed canonical/404 checks are release tasks.
@@ -52,6 +53,7 @@ All calculations and state are client-side. JSON is static content, not a live s
     ├── robots.txt                  # Allows crawling; no sitemap URL yet
     ├── assets/
     │   ├── avocado-with-a-smile-svgrepo-com.svg
+    │   ├── food-icons/             # Twemoji and original product-specific SVGs plus attribution
     │   └── data/
     │       ├── products.json       # 100 validated catalog products
     │       └── bulletin.json       # Six educational bulletin sections

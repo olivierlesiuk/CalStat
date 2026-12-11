@@ -1,4 +1,4 @@
-import { renderVisualizer } from "./visualizer.js";
+import { getFoodScale, getSoupFillLevel, renderVisualizer } from "./visualizer.js";
 import { getProducts } from "./data.js";
 import { getTdeeProfile } from "./storage.js";
 import {
@@ -338,14 +338,17 @@ function updateServingControls(amount = servingAmount()) {
     const fillLevel = Math.min(Math.max(baseAmount / 1000, 0), 1);
 
     const liquid = document.querySelector("#visualizer-stage .liquid-fill");
+    const soupFill = document.querySelector("#visualizer-stage .food-liquid-fill");
     const food = document.querySelector("#visualizer-stage .dish-visualizer");
 
     if (liquid) {
         liquid.style.setProperty("--fill-level", String(fillLevel));
     }
+    if (soupFill) {
+      soupFill.style.setProperty("--fill-level", String(getSoupFillLevel(activeProduct, baseAmount)));
+    }
     if (food) {
-      const foodScale = baseAmount <= 0 ? 0 : 1 + 0.25 * fillLevel;
-      food.style.setProperty("--serving-scale", String(foodScale));
+      food.style.setProperty("--serving-scale", String(getFoodScale(activeProduct, baseAmount)));
     }
 }
 }

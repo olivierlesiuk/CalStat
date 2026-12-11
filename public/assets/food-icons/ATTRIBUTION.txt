@@ -1,0 +1,13 @@
+Twemoji SVG graphics
+
+The SVG illustrations in this directory are from the Twemoji project by
+Twemoji contributors. They are licensed under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Source repository:
+https://github.com/jdecked/twemoji
+
+Twemoji SVGs are redistributed without modification. Additional
+product-specific SVG illustrations, the product-to-illustration mapping, and
+the surrounding vessel visuals were created for CalStat.

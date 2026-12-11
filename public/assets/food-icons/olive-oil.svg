@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop stop-color="#6b8f3a"/>
+      <stop offset=".45" stop-color="#d4df8c"/>
+      <stop offset="1" stop-color="#56742d"/>
+    </linearGradient>
+    <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8d45c"/>
+      <stop offset="1" stop-color="#d89a25"/>
+    </linearGradient>
+  </defs>
+  <path fill="#52702d" d="M49 8h22v16H49z"/>
+  <path fill="#789548" d="M47 7h26v7H47z"/>
+  <path fill="url(#glass)" d="M49 22h22v15c0 5 18 11 18 24v39c0 8-6 14-14 14H45c-8 0-14-6-14-14V61c0-13 18-19 18-24z"/>
+  <path fill="url(#oil)" d="M39 64c12-5 30 5 44 0v36c0 4-3 7-8 7H46c-4 0-7-3-7-7z"/>
+  <path fill="#f3edc8" d="M43 55h34v27H43z"/>
+  <path fill="#718c3e" d="M55 61c4-7 13-7 16-2-2 8-8 12-16 10-5-1-6-5 0-8z"/>
+  <path fill="none" stroke="#718c3e" stroke-linecap="round" stroke-width="2" d="M54 75c6-8 12-11 20-12"/>
+  <path fill="#fff" opacity=".55" d="M39 61c0-7 8-12 13-16v15c-5 5-7 10-7 20v17c0 3 1 5 3 7h-5c-3 0-4-2-4-5z"/>
+</svg>
